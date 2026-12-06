@@ -40,3 +40,27 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tell Bing (and through it ChatGPT search and Copilot), Yandex and others about new or changed articles.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed blog URLs to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          KEY: 4887b1584ad14d5575ba9be8acfd54ad
+        run: |
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE=HEAD~1; fi
+          urls=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- src/blog \
+            | sed -nE 's#^src/blog/([a-z0-9-]+)(\.md|/index\.html)$#https://ajdmjakiur.com/blog/\1/#p' | sort -u)
+          if [ -z "$urls" ]; then echo "No article changes."; exit 0; fi
+          sleep 30  # let the new pages reach the CDN before crawlers arrive
+          list=$(printf '%s\n' $urls https://ajdmjakiur.com/blog/ | jq -R . | jq -s .)
+          echo "$list"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"ajdmjakiur.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://ajdmjakiur.com/$KEY.txt\",\"urlList\":$list}"

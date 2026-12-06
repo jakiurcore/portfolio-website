@@ -130,33 +130,9 @@ jsonld: |-
                 <div class="mt-3d5rem pt-2rem bdt-1px-solid-he4e4e7">
           <p class="section-label">Browse by Topic</p>
           <div class="d-flex fw2-wrap gap-d5rem mt-1rem">
-                        <span class="tech-pill">Laravel <span class="op-d55">(4)</span></span>
-                        <span class="tech-pill">DevOps <span class="op-d55">(2)</span></span>
-                        <span class="tech-pill">SaaS <span class="op-d55">(2)</span></span>
-                        <span class="tech-pill">Android <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Automation <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">CI/CD <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">CRM <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Data Extraction <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Docker <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">ERP <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Filament <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">GitHub Actions <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Hiring <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Kotlin <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Lunova Digital <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Mobile Development <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Multi-Tenancy <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Playwright <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Plugin Development <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Python <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Scrapy <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Software Engineering <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Startup <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Web Developer <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">Web Scraping <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">WooCommerce <span class="op-d55">(1)</span></span>
-                        <span class="tech-pill">WordPress <span class="op-d55">(1)</span></span>
+            {%- for t in collections.posts | topicCounts %}
+            <span class="tech-pill">{{ t[0] }} <span class="op-d55">({{ t[1] }})</span></span>
+            {%- endfor %}
                       </div>
         </div>
               </div>

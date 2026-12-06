@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ajdmjakiur-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // global_fetch_strictly_public: needed for Client ID Metadata Documents, and keeps cover-image downloads off private networks.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [{ "pattern": "mcp.ajdmjakiur.com", "custom_domain": true }],
+  "workers_dev": false,
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACE_ME" }],
+  "vars": {
+    "PUBLIC_URL": "https://mcp.ajdmjakiur.com",
+    "SITE_URL": "https://ajdmjakiur.com",
+    "GITHUB_REPO": "jakiurcore/portfolio-website",
+    "GITHUB_BRANCH": "master",
+    "ALLOWED_GITHUB_LOGINS": "jakiurcore,pixelnroot"
+  },
+  // Secrets (wrangler secret put): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, GITHUB_REPO_TOKEN, CONSENT_SECRET
+  "observability": { "enabled": true }
+}

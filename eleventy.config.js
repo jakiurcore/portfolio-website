@@ -2,6 +2,13 @@
 const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
 
+// Markdown posts list keywords in front matter; migrated HTML posts only have them in their JSON-LD.
+function postKeywords(p) {
+  if (Array.isArray(p.data.keywords)) return p.data.keywords;
+  const m = /"keywords":\s*"([^"]+)"/.exec(p.data.jsonld || "");
+  return m ? m[1].split(/,\s*/).filter(Boolean) : [];
+}
+
 module.exports = function (eleventyConfig) {
   const slugify = eleventyConfig.getFilter("slugify");
   eleventyConfig.setLibrary(
@@ -21,7 +28,7 @@ module.exports = function (eleventyConfig) {
   });
 
   // Static files served as-is (paths relative to the repo root).
-  for (const p of ["css", "js", "assets", "favicon.svg", "robots.txt", "llms.txt", "humans.txt", "CNAME", ".nojekyll", "me.md", "jakiur.md"]) {
+  for (const p of ["css", "js", "assets", "favicon.svg", "robots.txt", "llms.txt", "humans.txt", "CNAME", ".nojekyll", "me.md", "jakiur.md", "4887b1584ad14d5575ba9be8acfd54ad.txt"]) {
     eleventyConfig.addPassthroughCopy({ [p]: p });
   }
 
@@ -52,6 +59,34 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("arVersion", (url, arPages = []) => {
     const hit = arPages.find((p) => p.data.translationOf === url);
     return hit ? hit.url : "";
+  });
+
+  // Machine-readable index of articles and pages, read by the MCP publisher for internal links and overlap checks.
+  eleventyConfig.addFilter("siteIndex", (all, posts) => {
+    const postUrls = new Set(posts.map((p) => p.url));
+    const strip = (t = "") => String(t).replace(/\s*\|\s*AJDM Jakiur Rahman\s*$/, "");
+    return JSON.stringify({
+      posts: posts.map((p) => ({
+        url: p.url,
+        title: strip(p.data.ogTitle || p.data.title),
+        description: p.data.feedDescription || p.data.description,
+        category: p.data.category,
+        focusKeyword: p.data.focusKeyword || undefined,
+        keywords: postKeywords(p),
+        date: new Date(p.date).toISOString().slice(0, 10),
+        updated: p.data.updated ? new Date(p.data.updated).toISOString().slice(0, 10) : undefined,
+      })),
+      pages: all
+        .filter((p) => p.data.sitemap && !p.data.draft && !p.url.startsWith("/ar/") && !postUrls.has(p.url) && p.url !== "/404.html")
+        .map((p) => ({ url: p.url, title: strip(p.data.ogTitle || p.data.title) })),
+    });
+  });
+
+  // Topic tags with post counts for the blog index, most used first.
+  eleventyConfig.addFilter("topicCounts", (posts) => {
+    const counts = new Map();
+    for (const p of posts) for (const k of postKeywords(p)) counts.set(k, (counts.get(k) || 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   });
 
   eleventyConfig.addCollection("posts", (api) =>
