@@ -48,6 +48,12 @@ module.exports = function (eleventyConfig) {
     return JSON.stringify(d, null, 4);
   });
 
+  // English URL -> its Arabic mirror's URL (or "" when the page has no translation).
+  eleventyConfig.addFilter("arVersion", (url, arPages = []) => {
+    const hit = arPages.find((p) => p.data.translationOf === url);
+    return hit ? hit.url : "";
+  });
+
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByTag("posts").sort((a, b) => b.date - a.date)
   );

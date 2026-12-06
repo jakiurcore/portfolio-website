@@ -128,4 +128,37 @@
   const copyYear = document.getElementById('copy-year');
   if (copyYear) copyYear.textContent = String(new Date().getFullYear());
 
+
+  /* ── Language: remember explicit choices; suggest Arabic to Arabic/Gulf visitors (no forced redirect) ── */
+  const LANG_KEY = 'lang-pref';
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+  document.querySelectorAll('.lang-switch').forEach((a) => {
+    a.addEventListener('click', () => store.set(LANG_KEY, a.dataset.lang));
+  });
+
+  const arAlt = document.querySelector('link[rel="alternate"][hreflang="ar"]');
+  if (document.documentElement.lang === 'en' && arAlt && !store.get(LANG_KEY)) {
+    const langs = navigator.languages || [navigator.language || ''];
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    const gulf = ['Asia/Dubai', 'Asia/Riyadh', 'Asia/Qatar', 'Asia/Kuwait', 'Asia/Bahrain', 'Asia/Muscat'];
+    if (langs.some((l) => /^ar\b/i.test(l)) || gulf.includes(tz)) {
+      const bar = document.createElement('div');
+      bar.className = 'lang-bar';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Language');
+      bar.lang = 'ar';
+      bar.dir = 'rtl';
+      bar.innerHTML = '<p>هذا الموقع متوفر باللغة العربية.</p>' +
+        '<a href="' + new URL(arAlt.href).pathname + '" hreflang="ar">عرض الموقع بالعربية</a>' +
+        '<button type="button" lang="en" aria-label="Keep English">Keep English</button>';
+      bar.querySelector('a').addEventListener('click', () => store.set(LANG_KEY, 'ar'));
+      bar.querySelector('button').addEventListener('click', () => { store.set(LANG_KEY, 'en'); bar.remove(); });
+      document.body.appendChild(bar);
+    }
+  }
+
 })();
