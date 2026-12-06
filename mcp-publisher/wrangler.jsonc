@@ -5,11 +5,12 @@
   "compatibility_date": "2026-12-01",
   // global_fetch_strictly_public: needed for Client ID Metadata Documents, and keeps cover-image downloads off private networks.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "routes": [{ "pattern": "mcp.ajdmjakiur.com", "custom_domain": true }],
-  "workers_dev": false,
-  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACE_ME" }],
+  // ajdmjakiur.com lives in another Cloudflare account, so this runs on workers.dev for now.
+  "workers_dev": true,
+  "preview_urls": false,
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "aed99cf2354d4c418a58de54a0de2991" }],
   "vars": {
-    "PUBLIC_URL": "https://mcp.ajdmjakiur.com",
+    "PUBLIC_URL": "https://ajdmjakiur-mcp.lunovadigital031.workers.dev",
     "SITE_URL": "https://ajdmjakiur.com",
     "GITHUB_REPO": "jakiurcore/portfolio-website",
     "GITHUB_BRANCH": "master",
