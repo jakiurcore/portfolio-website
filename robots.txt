@@ -1,6 +1,6 @@
 # ajdmjakiur.com — AJDM Jakiur Rahman
 # Full-Stack Developer, DevOps Engineer & Founder of Lunova Digital
-# Dhaka, Bangladesh — Serving clients across Europe, UK, USA, Middle East
+# Remote — serving clients across Europe, UK, USA and the Middle East
 
 User-agent: *
 Allow: /

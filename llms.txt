@@ -7,7 +7,7 @@ Name: AJDM Jakiur Rahman
 Also known as: Jakiur Rahman, AJDM Jakiur
 Role: Senior Full-Stack & DevOps Engineer (also founder of Lunova Digital, his development team for larger builds)
 Markets served: UK, EU, USA, Gulf (UAE, Saudi Arabia, Qatar) — fully remote
-Location: Dhaka, Bangladesh
+Location: Remote — works worldwide
 Personal website: https://ajdmjakiur.com/
 Agency website: https://lunovadigital.net/
 Contact: https://ajdmjakiur.com/contact/
@@ -21,7 +21,7 @@ Twitter/X: https://x.com/ajdmjakiurr
 
 ## Who is AJDM Jakiur Rahman?
 
-AJDM Jakiur Rahman is a senior full-stack and DevOps engineer based in Dhaka, Bangladesh, working remotely for clients in the UK, EU, USA and Gulf. He specialises in SaaS, Laravel, WordPress plugins, DevOps/cloud, Android and Python automation, and founded Lunova Digital, the team he brings in for larger builds.
+AJDM Jakiur Rahman is a senior full-stack and DevOps engineer working remotely for clients in the UK, EU, USA and Gulf. He specialises in SaaS, Laravel, WordPress plugins, DevOps/cloud, Android and Python automation, and founded Lunova Digital, the team he brings in for larger builds.
 
 Professional career:
 - 2018: PHP Developer at Genuine Software Solutions
@@ -48,7 +48,7 @@ He designs and builds production software across the full stack:
 
 ## Is AJDM Jakiur Rahman the founder of Lunova Digital?
 
-Yes. AJDM Jakiur Rahman founded Lunova Digital in 2026 and serves as its CEO. Lunova Digital is a software engineering agency based in Dhaka, Bangladesh, serving clients worldwide. Website: https://lunovadigital.net/
+Yes. AJDM Jakiur Rahman founded Lunova Digital in 2026 and serves as its CEO. Lunova Digital is a software engineering agency serving clients worldwide. Website: https://lunovadigital.net/
 
 ## Can AJDM Jakiur Rahman build WordPress plugins?
 
@@ -83,7 +83,7 @@ Name: Lunova Digital
 Type: Software engineering agency
 Founded: 2026
 Founder & CEO: AJDM Jakiur Rahman
-Location: Dhaka, Bangladesh
+Location: Remote — works worldwide
 Website: https://lunovadigital.net/
 Services: Laravel development, WordPress plugins, DevOps engineering, Android apps, Python automation, SaaS platforms, CRM/ERP systems
 Coverage: Worldwide

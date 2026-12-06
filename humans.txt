@@ -2,7 +2,7 @@
 
 Name: AJDM Jakiur Rahman
 Role: Full-Stack Developer, DevOps Engineer, Founder & CEO of Lunova Digital
-Location: Dhaka, Bangladesh
+Location: Remote — works worldwide
 Website: https://ajdmjakiur.com/
 Company: https://lunovadigital.net/
 Contact: https://ajdmjakiur.com/contact/

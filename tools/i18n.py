@@ -440,8 +440,15 @@ if __name__ == "__main__":
         for k in new:
             m[k] = None
         stale = [k for k in m if k not in keys]
+        if "--keep-stale" not in sys.argv:
+            for k in stale:
+                del m[k]
+        # keep the file in page order so it reads top to bottom
+        m = {k: m[k] for k in keys}
         save_map(m)
-        print("%d strings, %d new, %d no longer used: %s" % (len(keys), len(new), len(stale), MAP))
+        print("%d strings, %d new, %d removed as no longer used: %s" % (len(keys), len(new), len(stale), MAP))
+        for k in new:
+            print("  NEW:", k[:110])
     elif cmd == "build":
         sys.exit(1 if build() and "--strict" in sys.argv else 0)
     else:
