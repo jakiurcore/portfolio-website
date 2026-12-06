@@ -1,0 +1,56 @@
+{%- set url = canonical or (site.url + page.url) -%}
+{%- set ogImg = ogImage or site.ogImage -%}
+{%- set ogAlt = ogImageAlt or site.ogImageAlt -%}
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}"{% if dir %} dir="{{ dir }}"{% endif %}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{{ headTitle or title }}</title>
+  <meta name="description" content="{{ description }}" />
+  <meta name="author" content="{{ site.author }}" />
+  <meta name="robots" content="{{ robots or site.robots }}" />
+  <link rel="canonical" href="{{ url }}" />
+
+  <meta property="og:type" content="{{ ogType or 'website' }}" />
+  <meta property="og:url" content="{{ url }}" />
+  <meta property="og:title" content="{{ ogTitle or title }}" />
+  <meta property="og:description" content="{{ ogDescription or description }}" />
+  <meta property="og:image" content="{{ ogImg }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ ogAlt }}" />
+  <meta property="og:site_name" content="{{ site.author }}" />
+  <meta property="og:locale" content="{{ ogLocale or 'en_US' }}" />
+
+  <link rel="alternate" hreflang="en" href="{{ url }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ url }}" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="{{ site.twitter }}" />
+  <meta name="twitter:title" content="{{ twitterTitle or title }}" />
+  <meta name="twitter:description" content="{{ twitterDescription or description }}" />
+  <meta name="twitter:image" content="{{ ogImg }}" />
+  <meta name="twitter:image:alt" content="{{ ogAlt }}" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/images/ajdm-jakiur-rahman.jpg" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700{% if codeFont %}&family=JetBrains+Mono:wght@400;600{% endif %}&display=swap" rel="stylesheet" />
+{%- if preload %}
+  {{ preload | safe }}
+{%- endif %}
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="alternate" type="application/rss+xml" title="AJDM Jakiur Rahman — Blog" href="/feed.xml" />
+{%- if jsonld %}
+
+  <script type="application/ld+json">
+{{ (jsonld | withPostList(collections.posts, site.url) if listPosts else jsonld) | safe }}
+  </script>
+{%- endif %}
+</head>
+{% include "partials/header.njk" %}{{ content | safe }}{% include "partials/footer.njk" %}

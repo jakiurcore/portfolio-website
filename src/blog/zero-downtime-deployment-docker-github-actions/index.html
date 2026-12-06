@@ -1,0 +1,256 @@
+---
+layout: "layouts/base.njk"
+permalink: "/blog/zero-downtime-deployment-docker-github-actions/"
+title: "Zero-Downtime Deployment with Docker & GitHub Actions | AJDM Jakiur Rahman"
+description: "How to ship code with no downtime using Docker, GitHub Actions, and health-checked blue-green deploys — the CI/CD setup that cuts deploys from hours to minutes."
+ogTitle: "Zero-Downtime Deployment with Docker & GitHub Actions"
+twitterTitle: "Zero-Downtime Deployment with Docker & GitHub Actions"
+ogType: "article"
+ogImage: "https://ajdmjakiur.com/assets/images/blog/zero-downtime-deployment-docker-github-actions.jpg"
+ogImageAlt: "Close-up of network server cables representing CI/CD deployment infrastructure"
+codeFont: true
+nav: "blog"
+waText: "Hi%20Jakiur%2C%20I%20read%20your%20article%20and%20want%20to%20discuss%20a%20project"
+sitemap: {"lastmod": "2026-12-06", "changefreq": "monthly", "priority": "0.7"}
+tags: ["posts"]
+date: "2026-08-10"
+category: "DevOps"
+feedDescription: "How to ship code with no downtime using Docker, GitHub Actions, and health-checked blue-green deploys — the CI/CD setup that cuts deploys from hours to minutes."
+jsonld: |-
+  {
+      "@context": "https://schema.org",
+      "@graph": [
+          {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                  {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Home",
+                      "item": "https://ajdmjakiur.com/"
+                  },
+                  {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://ajdmjakiur.com/blog/"
+                  },
+                  {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Zero-Downtime Deployment with Docker & GitHub Actions",
+                      "item": "https://ajdmjakiur.com/blog/zero-downtime-deployment-docker-github-actions/"
+                  }
+              ]
+          },
+          {
+              "@type": "BlogPosting",
+              "@id": "https://ajdmjakiur.com/blog/zero-downtime-deployment-docker-github-actions/#article",
+              "headline": "Zero-Downtime Deployment with Docker & GitHub Actions",
+              "description": "How to ship code with no downtime using Docker, GitHub Actions, and health-checked blue-green deploys — the CI/CD setup that cuts deploys from hours to minutes.",
+              "image": "https://ajdmjakiur.com/assets/images/blog/zero-downtime-deployment-docker-github-actions.jpg",
+              "datePublished": "2026-08-10",
+              "dateModified": "2026-11-07",
+              "author": {
+                  "@id": "https://ajdmjakiur.com/#person"
+              },
+              "publisher": {
+                  "@id": "https://ajdmjakiur.com/#person"
+              },
+              "mainEntityOfPage": {
+                  "@type": "WebPage",
+                  "@id": "https://ajdmjakiur.com/blog/zero-downtime-deployment-docker-github-actions/"
+              },
+              "keywords": "DevOps, Docker, CI/CD, GitHub Actions, Bangladesh",
+              "articleSection": "DevOps",
+              "inLanguage": "en",
+              "wordCount": 440
+          },
+          {
+              "@type": "FAQPage",
+              "mainEntity": [
+                  {
+                      "@type": "Question",
+                      "name": "What is zero-downtime deployment?",
+                      "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "It is releasing a new version of your app while it keeps serving users without interruption. The new version is started and health-checked before traffic switches to it, so visitors never see an error page or a maintenance screen during a deploy."
+                      }
+                  },
+                  {
+                      "@type": "Question",
+                      "name": "Do I need Kubernetes for zero-downtime deploys?",
+                      "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "No. Kubernetes gives you rolling updates out of the box, but a single VPS with Docker Compose, a reverse proxy, and a health-checked blue-green script achieves zero downtime for most small and mid-sized apps at a fraction of the complexity and cost."
+                      }
+                  },
+                  {
+                      "@type": "Question",
+                      "name": "How long should a deployment take?",
+                      "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "A well-built CI/CD pipeline builds, tests, and deploys in a few minutes, fully automated, with rollback on failure. If your deploys take hours or need manual steps, that is a process problem worth fixing first."
+                      }
+                  }
+              ]
+          }
+      ]
+  }
+readingTime: 8
+---
+<main id="main">
+
+    <article>
+    <header class="page-hero section hero-blue post-hero" aria-labelledby="post-h1">
+      <div class="container pos-relative z-1 mw-820px">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <ol role="list" class="d-flex gap-d5rem lst-none p-0 m-0-0-1d5rem fw2-wrap">
+            <li><a href="/" class="c-rgba255_255_255_d5">Home</a></li>
+            <li aria-hidden="true" class="c-rgba255_255_255_d3">/</li>
+            <li><a href="/blog/" class="c-rgba255_255_255_d5">Blog</a></li>
+            <li aria-hidden="true" class="c-rgba255_255_255_d3">/</li>
+            <li aria-current="page" class="c-rgba255_255_255_d6">DevOps</li>
+          </ol>
+        </nav>
+        <p class="section-label">DevOps</p>
+        <h1 id="post-h1" class="section-title c-hfff">Zero-Downtime Deployment with Docker & GitHub Actions</h1>
+        <div class="d-flex fw2-wrap gap-d5rem-1rem ai-center c-rgba255_255_255_d6 fs-d875rem mt-1d25rem">
+          <span>By <strong class="c-rgba255_255_255_d85">AJDM Jakiur Rahman</strong></span>
+          <span aria-hidden="true">&bull;</span>
+          <time datetime="2026-08-10">10 August 2026</time>
+          <span aria-hidden="true">&bull;</span>
+          <span>8 min read</span>
+        </div>
+      </div>
+    </header>
+
+    <figure class="post-cover">
+      <img src="/assets/images/blog/zero-downtime-deployment-docker-github-actions.jpg" alt="Close-up of network server cables representing CI/CD deployment infrastructure" width="1200" height="675" fetchpriority="high" decoding="async" />
+    </figure>
+
+    <div class="section section-white">
+      <div class="container mw-760px">
+        <div class="blog-body">
+          <p class="lead">Zero-downtime deployment means shipping a new version while users keep browsing with no error pages and no maintenance screen. You do it by starting the new version, confirming it is healthy, and only then switching traffic to it — all automated through CI/CD.</p>
+          <nav class="toc" aria-labelledby="toc-heading">
+            <p class="toc-heading" id="toc-heading">In this article</p>
+            <ol>
+              <li><a href="#why-manual-deploys-quietly-cost-you-money">Why manual deploys quietly cost you money</a></li>
+              <li><a href="#the-pieces-of-the-pipeline">The pieces of the pipeline</a></li>
+              <li><a href="#the-health-check-is-the-whole-game">The health check is the whole game</a></li>
+              <li><a href="#do-you-need-kubernetes">Do you need Kubernetes?</a></li>
+              <li><a href="#get-it-set-up-once-benefit-forever">Get it set up once, benefit forever</a></li>
+            </ol>
+          </nav>
+
+
+<h2 id="why-manual-deploys-quietly-cost-you-money">Why manual deploys quietly cost you money</h2>
+<p>Teams that SSH in, pull code, and restart the server pay for it in three ways: visible downtime during every release, human error at 2am, and engineers who avoid deploying because it's stressful — so fixes ship late. Automating the pipeline removes all three.</p>
+
+<h2 id="the-pieces-of-the-pipeline">The pieces of the pipeline</h2>
+<h3>1. Containerise with Docker</h3>
+<p>A <code>Dockerfile</code> packages your app and its exact dependencies so "works on my machine" becomes "works everywhere." The same image that passed tests is the image that runs in production — no drift.</p>
+<h3>2. Build and test in GitHub Actions</h3>
+<p>On every push, GitHub Actions builds the image, runs your test suite, and pushes the image to a registry. If tests fail, the deploy never happens.</p>
+<pre><code>name: Deploy
+on:
+  push: { branches: [main] }
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t app:${{ github.sha }} .
+      - name: Run tests
+        run: docker run --rm app:${{ github.sha }} php artisan test
+      - name: Deploy over SSH
+        run: ssh deploy@server "cd /srv/app && ./deploy.sh ${{ github.sha }}"</code></pre>
+<h3>3. Blue-green switch with a health check</h3>
+<p>On the server, the deploy script starts the new container ("green") alongside the running one ("blue"), waits until <code>/health</code> returns 200, then points the reverse proxy (Nginx or Traefik) at green and retires blue. If the health check never passes, traffic stays on blue and the release aborts — automatic rollback.</p>
+
+<h2 id="the-health-check-is-the-whole-game">The health check is the whole game</h2>
+<p>Zero downtime depends entirely on not switching traffic to a broken version. A good health-check endpoint confirms the app boots, the database connects, and the cache responds — not just that the web server is up. This single endpoint is what makes automated rollback safe.</p>
+
+<h2 id="do-you-need-kubernetes">Do you need Kubernetes?</h2>
+<p>Usually not. Kubernetes gives rolling updates for free but adds a steep operational cost. For most apps, a single well-configured VPS with Docker Compose and a health-checked blue-green script delivers the same zero-downtime result for a fraction of the money and maintenance. Move to Kubernetes when scale genuinely demands it — not before.</p>
+
+<h2 id="get-it-set-up-once-benefit-forever">Get it set up once, benefit forever</h2>
+<p>A proper pipeline turns deployment from a dreaded event into a non-event you do several times a day. This is core <a href="/services/devops-cloud-engineering/">DevOps &amp; cloud engineering</a> work I include with every <a href="/services/laravel-development/">Laravel build</a>. Want your deploys automated and downtime gone? <a href="/contact/">Message me on WhatsApp</a> for a fixed quote within 24 hours.</p>        </div>
+
+                <div class="d-flex fw2-wrap gap-d5rem mt-2d5rem pt-1d5rem bdt-1px-solid-he4e4e7">
+          <span class="tech-pill">DevOps</span><span class="tech-pill">Docker</span><span class="tech-pill">CI/CD</span><span class="tech-pill">GitHub Actions</span><span class="tech-pill">Bangladesh</span>        </div>
+        
+        <!-- Author box: reinforces E-E-A-T + Person entity on every article -->
+        <aside class="author-box">
+          <picture><source srcset="/assets/images/ajdm-jakiur-rahman-240.webp" type="image/webp" /><img src="/assets/images/ajdm-jakiur-rahman.jpg" alt="AJDM Jakiur Rahman" width="64" height="64" loading="lazy" decoding="async"
+               class="w-64px h-64px br-50pc of-cover object-center-top bd-2px-solid-h2563eb fsh-0" /></picture>
+          <div>
+            <p class="fw-800 c-h09090b mb-d2rem">AJDM Jakiur Rahman</p>
+            <p class="fs-d8125rem c-h52525b mb-d5rem">Senior Full-Stack &amp; DevOps Engineer, working remotely with clients in the UK, EU, USA and Gulf. Larger builds with my team at <a href="https://lunovadigital.net" target="_blank" rel="noopener noreferrer">Lunova Digital</a>.</p>
+            <a href="https://wa.me/8801406618808?text=Hi%20Jakiur%2C%20I%20read%20your%20article%20and%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Discuss a project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    </article>
+
+        <section class="section section-light" aria-labelledby="post-faq-heading">
+      <div class="container mw-820px">
+        <p class="section-label reveal">FAQ</p>
+        <h2 id="post-faq-heading" class="section-title reveal reveal-d1">Frequently asked</h2>
+        <div class="mw-780px m-2rem-auto-0">
+                    <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">What is zero-downtime deployment?</button>
+            <div class="faq-answer"><p>It is releasing a new version of your app while it keeps serving users without interruption. The new version is started and health-checked before traffic switches to it, so visitors never see an error page or a maintenance screen during a deploy.</p></div>
+          </div>
+                    <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">Do I need Kubernetes for zero-downtime deploys?</button>
+            <div class="faq-answer"><p>No. Kubernetes gives you rolling updates out of the box, but a single VPS with Docker Compose, a reverse proxy, and a health-checked blue-green script achieves zero downtime for most small and mid-sized apps at a fraction of the complexity and cost.</p></div>
+          </div>
+                    <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">How long should a deployment take?</button>
+            <div class="faq-answer"><p>A well-built CI/CD pipeline builds, tests, and deploys in a few minutes, fully automated, with rollback on failure. If your deploys take hours or need manual steps, that is a process problem worth fixing first.</p></div>
+          </div>
+                  </div>
+      </div>
+    </section>
+    
+        <section class="section section-white" aria-labelledby="related-posts-heading">
+      <div class="container">
+        <p class="section-label reveal">Keep Reading</p>
+        <h2 id="related-posts-heading" class="section-title reveal reveal-d1">Related articles</h2>
+        <div class="grid-3 mt-2rem">
+                    <a href="https://ajdmjakiur.com/blog/hire-best-software-engineer-bangladesh/" class="card reveal td-none c-inherit">
+            <div class="d-flex gap-d5rem ai-center fs-d75rem c-h71717a mb-d5rem">
+              <span class="fw-700 c-h2563eb tt-uppercase ls-d05em">Engineering</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>8 min</span>
+            </div>
+            <h3 class="card-title">How to Hire the Best Software Engineer in Bangladesh (2026)</h3>
+            <p class="card-desc">A practical framework for hiring a senior software engineer or development agency in Bangladesh — what to check, red flags to avoid, and why full-spectrum delivery beats a team of specialists.</p>
+          </a>
+                    <a href="https://ajdmjakiur.com/blog/web-scraping-services-bangladesh/" class="card reveal td-none c-inherit">
+            <div class="d-flex gap-d5rem ai-center fs-d75rem c-h71717a mb-d5rem">
+              <span class="fw-700 c-h2563eb tt-uppercase ls-d05em">Python Automation</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>9 min</span>
+            </div>
+            <h3 class="card-title">Web Scraping Services in Bangladesh: A Practical Guide for 2026</h3>
+            <p class="card-desc">How professional web scraping actually works in Bangladesh — legal boundaries, the right tools (Scrapy, Playwright), anti-bot handling, and how to hire a reliable scraping engineer.</p>
+          </a>
+                    <a href="https://ajdmjakiur.com/blog/laravel-saas-multi-tenancy-guide/" class="card reveal td-none c-inherit">
+            <div class="d-flex gap-d5rem ai-center fs-d75rem c-h71717a mb-d5rem">
+              <span class="fw-700 c-h2563eb tt-uppercase ls-d05em">Laravel</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>9 min</span>
+            </div>
+            <h3 class="card-title">How to Build a Multi-Tenant SaaS with Laravel</h3>
+            <p class="card-desc">The two multi-tenancy models in Laravel — single database vs database-per-tenant — explained with trade-offs, tooling (Filament, Stripe), and how to choose for your SaaS.</p>
+          </a>
+                  </div>
+      </div>
+    </section>
+    
+  </main>

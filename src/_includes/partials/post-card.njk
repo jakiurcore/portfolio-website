@@ -1,0 +1,23 @@
+<article class="card reveal {{ ['', 'reveal-d1', 'reveal-d2'][loop.index0 % 3] }} d-flex fd-column p-0 ov-hidden">
+            <a href="{{ site.url }}{{ p.url }}" class="d-block td-none c-inherit">
+              <img src="{{ p.data.ogImage }}" alt="{{ p.data.ogImageAlt }}"
+                   width="640" height="360" loading="lazy" decoding="async"
+                   class="w-100pc {{ "h-170px" if compact else "h-180px" }} of-cover bdb-1px-solid-he4e4e7" />
+            </a>
+            <div class="p-1d5rem d-flex fd-column flex-1">
+              <div class="d-flex gap-d5rem ai-center fs-d75rem c-h71717a mb-d6rem">
+                <span class="fw-700 c-h2563eb tt-uppercase ls-d05em">{{ p.data.category }}</span>
+                <span aria-hidden="true">&bull;</span>
+                {%- if not compact %}
+                <time datetime="{{ p.date | isoDate }}">{{ p.date | longDate }}</time>
+                <span aria-hidden="true">&bull;</span>
+                {%- endif %}
+                <span>{{ p.data.readingTime }} min read</span>
+              </div>
+              {% set hx = "h3" if compact else "h2" %}<{{ hx }} class="{{ "fs-1d0625rem" if compact else "fs-1d125rem" }} fw-800 c-h09090b lh-1d35 mb-d5rem">
+                <a href="{{ site.url }}{{ p.url }}" class="c-inherit td-none">{{ p.data.ogTitle or p.data.title }}</a>
+              </{{ hx }}>
+              <p class="{{ "fs-d875rem c-h52525b lh-1d6" if compact else "fs-d9rem c-h52525b lh-1d65" }} mb-1rem flex-1">{{ p.data.feedDescription or p.data.description }}</p>
+              <a href="{{ site.url }}{{ p.url }}" class="d-inline-flex ai-center gap-d375rem fs-d875rem fw-600 c-h2563eb td-none">Read article →</a>
+            </div>
+          </article>

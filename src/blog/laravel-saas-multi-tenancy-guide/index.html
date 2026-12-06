@@ -1,0 +1,264 @@
+---
+layout: "layouts/base.njk"
+permalink: "/blog/laravel-saas-multi-tenancy-guide/"
+title: "How to Build a Multi-Tenant SaaS with Laravel | AJDM Jakiur Rahman"
+description: "The two multi-tenancy models in Laravel — single database vs database-per-tenant — explained with trade-offs, tooling (Filament, Stripe), and how to choose for your SaaS."
+ogTitle: "How to Build a Multi-Tenant SaaS with Laravel"
+twitterTitle: "How to Build a Multi-Tenant SaaS with Laravel"
+ogType: "article"
+ogImage: "https://ajdmjakiur.com/assets/images/blog/laravel-saas-multi-tenancy-guide.jpg"
+ogImageAlt: "Data center server racks representing multi-tenant SaaS infrastructure"
+codeFont: true
+nav: "blog"
+waText: "Hi%20Jakiur%2C%20I%20read%20your%20article%20and%20want%20to%20discuss%20a%20project"
+sitemap: {"lastmod": "2026-12-06", "changefreq": "monthly", "priority": "0.7"}
+tags: ["posts"]
+date: "2026-08-11"
+category: "Laravel"
+feedDescription: "The two multi-tenancy models in Laravel — single database vs database-per-tenant — explained with trade-offs, tooling (Filament, Stripe), and how to choose for your SaaS."
+jsonld: |-
+  {
+      "@context": "https://schema.org",
+      "@graph": [
+          {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                  {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Home",
+                      "item": "https://ajdmjakiur.com/"
+                  },
+                  {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://ajdmjakiur.com/blog/"
+                  },
+                  {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "How to Build a Multi-Tenant SaaS with Laravel",
+                      "item": "https://ajdmjakiur.com/blog/laravel-saas-multi-tenancy-guide/"
+                  }
+              ]
+          },
+          {
+              "@type": "BlogPosting",
+              "@id": "https://ajdmjakiur.com/blog/laravel-saas-multi-tenancy-guide/#article",
+              "headline": "How to Build a Multi-Tenant SaaS with Laravel",
+              "description": "The two multi-tenancy models in Laravel — single database vs database-per-tenant — explained with trade-offs, tooling (Filament, Stripe), and how to choose for your SaaS.",
+              "image": "https://ajdmjakiur.com/assets/images/blog/laravel-saas-multi-tenancy-guide.jpg",
+              "datePublished": "2026-08-11",
+              "dateModified": "2026-11-07",
+              "author": {
+                  "@id": "https://ajdmjakiur.com/#person"
+              },
+              "publisher": {
+                  "@id": "https://ajdmjakiur.com/#person"
+              },
+              "mainEntityOfPage": {
+                  "@type": "WebPage",
+                  "@id": "https://ajdmjakiur.com/blog/laravel-saas-multi-tenancy-guide/"
+              },
+              "keywords": "Laravel, SaaS, Multi-Tenancy, Filament, Bangladesh",
+              "articleSection": "Laravel",
+              "inLanguage": "en",
+              "wordCount": 461
+          },
+          {
+              "@type": "FAQPage",
+              "mainEntity": [
+                  {
+                      "@type": "Question",
+                      "name": "Which multi-tenancy model should I use in Laravel?",
+                      "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Use a single shared database with a tenant_id column for most SaaS products — it is simpler, cheaper, and scales to thousands of tenants. Choose database-per-tenant only when you have strict data-isolation, compliance, or per-client backup requirements, because it adds real operational complexity."
+                      }
+                  },
+                  {
+                      "@type": "Question",
+                      "name": "Can Laravel handle a SaaS with thousands of customers?",
+                      "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Yes. With proper indexing, Redis caching, queued jobs, and horizontal scaling behind a load balancer, a Laravel SaaS comfortably serves thousands of tenants. The database model and query design matter far more than the framework."
+                      }
+                  },
+                  {
+                      "@type": "Question",
+                      "name": "How do I add subscription billing to a Laravel SaaS?",
+                      "acceptedAnswer": {
+                          "@type": "Answer",
+                          "text": "Laravel Cashier wraps Stripe (or Paddle) for subscriptions, trials, proration, and webhooks. It handles the billing lifecycle so you focus on your product. Local gateways can be integrated alongside for Bangladeshi customers."
+                      }
+                  }
+              ]
+          }
+      ]
+  }
+readingTime: 9
+---
+<main id="main">
+
+    <article>
+    <header class="page-hero section hero-blue post-hero" aria-labelledby="post-h1">
+      <div class="container pos-relative z-1 mw-820px">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <ol role="list" class="d-flex gap-d5rem lst-none p-0 m-0-0-1d5rem fw2-wrap">
+            <li><a href="/" class="c-rgba255_255_255_d5">Home</a></li>
+            <li aria-hidden="true" class="c-rgba255_255_255_d3">/</li>
+            <li><a href="/blog/" class="c-rgba255_255_255_d5">Blog</a></li>
+            <li aria-hidden="true" class="c-rgba255_255_255_d3">/</li>
+            <li aria-current="page" class="c-rgba255_255_255_d6">Laravel</li>
+          </ol>
+        </nav>
+        <p class="section-label">Laravel</p>
+        <h1 id="post-h1" class="section-title c-hfff">How to Build a Multi-Tenant SaaS with Laravel</h1>
+        <div class="d-flex fw2-wrap gap-d5rem-1rem ai-center c-rgba255_255_255_d6 fs-d875rem mt-1d25rem">
+          <span>By <strong class="c-rgba255_255_255_d85">AJDM Jakiur Rahman</strong></span>
+          <span aria-hidden="true">&bull;</span>
+          <time datetime="2026-08-11">11 August 2026</time>
+          <span aria-hidden="true">&bull;</span>
+          <span>9 min read</span>
+        </div>
+      </div>
+    </header>
+
+    <figure class="post-cover">
+      <img src="/assets/images/blog/laravel-saas-multi-tenancy-guide.jpg" alt="Data center server racks representing multi-tenant SaaS infrastructure" width="1200" height="799" fetchpriority="high" decoding="async" />
+    </figure>
+
+    <div class="section section-white">
+      <div class="container mw-760px">
+        <div class="blog-body">
+          <p class="lead">A multi-tenant SaaS lets many customers ("tenants") share one application while keeping their data separate. In Laravel you choose between two models — a single shared database or a database per tenant — and that one decision shapes cost, complexity, and how far you can scale.</p>
+          <nav class="toc" aria-labelledby="toc-heading">
+            <p class="toc-heading" id="toc-heading">In this article</p>
+            <ol>
+              <li><a href="#what-multi-tenant-actually-means">What "multi-tenant" actually means</a></li>
+              <li><a href="#model-1-single-database-shared-tables">Model 1 — Single database, shared tables</a></li>
+              <li><a href="#model-2-database-per-tenant">Model 2 — Database per tenant</a></li>
+              <li><a href="#the-rest-of-the-saas-stack">The rest of the SaaS stack</a></li>
+              <li><a href="#how-to-choose-a-quick-rule">How to choose — a quick rule</a></li>
+              <li><a href="#build-it-right-the-first-time">Build it right the first time</a></li>
+            </ol>
+          </nav>
+
+
+<h2 id="what-multi-tenant-actually-means">What "multi-tenant" actually means</h2>
+<p>Every customer logs into the same app at the same URL (or their own subdomain), but each only ever sees their own data. Slack, Shopify, and every "sign up and get your own workspace" product works this way. The engineering challenge is isolation: making it impossible for Tenant A to ever touch Tenant B's records.</p>
+
+<h2 id="model-1-single-database-shared-tables">Model 1 — Single database, shared tables</h2>
+<p>Every table gets a <code>tenant_id</code> column, and a global query scope automatically filters every query to the current tenant. This is the right default for most SaaS products.</p>
+<ul>
+  <li><strong>Pros</strong> — cheapest to run, one migration to maintain, trivial cross-tenant analytics, scales to thousands of tenants.</li>
+  <li><strong>Cons</strong> — a missing scope is a data leak, so isolation must be enforced centrally and tested hard.</li>
+</ul>
+<pre><code>// A global scope applied to every tenant-owned model
+protected static function booted(): void
+{
+    static::addGlobalScope('tenant', function (Builder $q) {
+        if ($id = auth()->user()?->tenant_id) {
+            $q->where('tenant_id', $id);
+        }
+    });
+}</code></pre>
+
+<h2 id="model-2-database-per-tenant">Model 2 — Database per tenant</h2>
+<p>Each tenant gets its own database; the app switches the connection at runtime based on the current tenant. Packages like <code>stancl/tenancy</code> automate this.</p>
+<ul>
+  <li><strong>Pros</strong> — hard isolation, per-tenant backup/restore, easier compliance for regulated data.</li>
+  <li><strong>Cons</strong> — running migrations across hundreds of databases, harder cross-tenant reporting, more DevOps overhead.</li>
+</ul>
+<p>Choose this only when a real requirement forces it. For 90% of products, Model 1 wins.</p>
+
+<h2 id="the-rest-of-the-saas-stack">The rest of the SaaS stack</h2>
+<h3>Admin panel — Filament</h3>
+<p><strong>Filament</strong> gives you a production admin panel fast: resources, role-based permissions, and its own multi-tenancy support for per-tenant dashboards. It is my default for SaaS back-office and CRM screens.</p>
+<h3>Billing — Laravel Cashier + Stripe</h3>
+<p>Cashier handles subscriptions, trials, proration, and Stripe webhooks. Add a local gateway alongside for Bangladeshi customers when needed.</p>
+<h3>Background work — queues</h3>
+<p>Email, exports, and third-party calls belong in queued jobs (Redis + Horizon), never in the request cycle. This keeps the app fast as tenants grow.</p>
+
+<h2 id="how-to-choose-a-quick-rule">How to choose — a quick rule</h2>
+<p>Start with a single shared database and a rock-solid tenant scope. Move to database-per-tenant only when a specific client's compliance or isolation requirement demands it. Premature isolation is one of the most common ways SaaS projects burn their budget before launch.</p>
+
+<h2 id="build-it-right-the-first-time">Build it right the first time</h2>
+<p>Multi-tenancy is cheap to design in on day one and painful to retrofit later. If you're planning a SaaS, this is exactly what I build end-to-end — see <a href="/services/saas-development/">SaaS development</a> and <a href="/services/laravel-development/">Laravel development</a>, or read <a href="/blog/hire-best-software-engineer-bangladesh/">how to hire the right engineer</a>. Ready to start? <a href="/contact/">Message me on WhatsApp</a> for a fixed quote within 24 hours.</p>        </div>
+
+                <div class="d-flex fw2-wrap gap-d5rem mt-2d5rem pt-1d5rem bdt-1px-solid-he4e4e7">
+          <span class="tech-pill">Laravel</span><span class="tech-pill">SaaS</span><span class="tech-pill">Multi-Tenancy</span><span class="tech-pill">Filament</span><span class="tech-pill">Bangladesh</span>        </div>
+        
+        <!-- Author box: reinforces E-E-A-T + Person entity on every article -->
+        <aside class="author-box">
+          <picture><source srcset="/assets/images/ajdm-jakiur-rahman-240.webp" type="image/webp" /><img src="/assets/images/ajdm-jakiur-rahman.jpg" alt="AJDM Jakiur Rahman" width="64" height="64" loading="lazy" decoding="async"
+               class="w-64px h-64px br-50pc of-cover object-center-top bd-2px-solid-h2563eb fsh-0" /></picture>
+          <div>
+            <p class="fw-800 c-h09090b mb-d2rem">AJDM Jakiur Rahman</p>
+            <p class="fs-d8125rem c-h52525b mb-d5rem">Senior Full-Stack &amp; DevOps Engineer, working remotely with clients in the UK, EU, USA and Gulf. Larger builds with my team at <a href="https://lunovadigital.net" target="_blank" rel="noopener noreferrer">Lunova Digital</a>.</p>
+            <a href="https://wa.me/8801406618808?text=Hi%20Jakiur%2C%20I%20read%20your%20article%20and%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Discuss a project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    </article>
+
+        <section class="section section-light" aria-labelledby="post-faq-heading">
+      <div class="container mw-820px">
+        <p class="section-label reveal">FAQ</p>
+        <h2 id="post-faq-heading" class="section-title reveal reveal-d1">Frequently asked</h2>
+        <div class="mw-780px m-2rem-auto-0">
+                    <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">Which multi-tenancy model should I use in Laravel?</button>
+            <div class="faq-answer"><p>Use a single shared database with a tenant_id column for most SaaS products — it is simpler, cheaper, and scales to thousands of tenants. Choose database-per-tenant only when you have strict data-isolation, compliance, or per-client backup requirements, because it adds real operational complexity.</p></div>
+          </div>
+                    <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">Can Laravel handle a SaaS with thousands of customers?</button>
+            <div class="faq-answer"><p>Yes. With proper indexing, Redis caching, queued jobs, and horizontal scaling behind a load balancer, a Laravel SaaS comfortably serves thousands of tenants. The database model and query design matter far more than the framework.</p></div>
+          </div>
+                    <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">How do I add subscription billing to a Laravel SaaS?</button>
+            <div class="faq-answer"><p>Laravel Cashier wraps Stripe (or Paddle) for subscriptions, trials, proration, and webhooks. It handles the billing lifecycle so you focus on your product. Local gateways can be integrated alongside for Bangladeshi customers.</p></div>
+          </div>
+                  </div>
+      </div>
+    </section>
+    
+        <section class="section section-white" aria-labelledby="related-posts-heading">
+      <div class="container">
+        <p class="section-label reveal">Keep Reading</p>
+        <h2 id="related-posts-heading" class="section-title reveal reveal-d1">Related articles</h2>
+        <div class="grid-3 mt-2rem">
+                    <a href="https://ajdmjakiur.com/blog/cost-to-build-a-saas-2026/" class="card reveal td-none c-inherit">
+            <div class="d-flex gap-d5rem ai-center fs-d75rem c-h71717a mb-d5rem">
+              <span class="fw-700 c-h2563eb tt-uppercase ls-d05em">SaaS</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>8 min</span>
+            </div>
+            <h3 class="card-title">How Much Does It Cost to Build a SaaS in 2026?</h3>
+            <p class="card-desc">What actually drives the cost of building a SaaS product in 2026 — MVP vs full build, the real cost breakdown, and how to launch for less without cutting the wrong corners.</p>
+          </a>
+                    <a href="https://ajdmjakiur.com/blog/hire-best-software-engineer-bangladesh/" class="card reveal td-none c-inherit">
+            <div class="d-flex gap-d5rem ai-center fs-d75rem c-h71717a mb-d5rem">
+              <span class="fw-700 c-h2563eb tt-uppercase ls-d05em">Engineering</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>8 min</span>
+            </div>
+            <h3 class="card-title">How to Hire the Best Software Engineer in Bangladesh (2026)</h3>
+            <p class="card-desc">A practical framework for hiring a senior software engineer or development agency in Bangladesh — what to check, red flags to avoid, and why full-spectrum delivery beats a team of specialists.</p>
+          </a>
+                    <a href="https://ajdmjakiur.com/blog/custom-crm-vs-off-the-shelf/" class="card reveal td-none c-inherit">
+            <div class="d-flex gap-d5rem ai-center fs-d75rem c-h71717a mb-d5rem">
+              <span class="fw-700 c-h2563eb tt-uppercase ls-d05em">CRM/ERP</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>8 min</span>
+            </div>
+            <h3 class="card-title">Custom CRM vs Off-the-Shelf: What Your Business Should Choose</h3>
+            <p class="card-desc">A clear framework for deciding between a custom CRM/ERP and a subscription tool like Salesforce or Zoho — total cost, fit, ownership, and when each one wins.</p>
+          </a>
+                  </div>
+      </div>
+    </section>
+    
+  </main>

@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.feedTitle }}</title>
+    <link>{{ site.url }}/blog/</link>
+    <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>{{ site.feedDescription }}</description>
+    <language>en</language>
+    <lastBuildDate>{{ collections.posts[0].date | rfc822 }}</lastBuildDate>
+{%- for p in collections.posts %}
+    <item>
+      <title>{{ p.data.ogTitle or p.data.title }}</title>
+      <link>{{ site.url }}{{ p.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ p.url }}</guid>
+      <pubDate>{{ p.date | rfc822 }}</pubDate>
+      <category>{{ p.data.category }}</category>
+      <description>{{ p.data.feedDescription or p.data.description }}</description>
+    </item>
+{%- endfor %}
+  </channel>
+</rss>
