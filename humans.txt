@@ -6,7 +6,7 @@ Location: Dhaka, Bangladesh
 Website: https://ajdmjakiur.com/
 Company: https://lunovadigital.net/
 Contact: https://ajdmjakiur.com/contact/
-Email: ceo@lunovadigital.net
+Email: hello@ajdmjakiur.com
 WhatsApp: +8801406618808
 
 /* TECHNOLOGIES */

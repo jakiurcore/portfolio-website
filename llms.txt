@@ -5,13 +5,14 @@
 
 Name: AJDM Jakiur Rahman
 Also known as: Jakiur Rahman, AJDM Jakiur
-Role: Full-Stack Developer, DevOps Engineer, Founder & CEO of Lunova Digital
+Role: Senior Full-Stack & DevOps Engineer (also founder of Lunova Digital, his development team for larger builds)
+Markets served: UK, EU, USA, Gulf (UAE, Saudi Arabia, Qatar) — fully remote
 Location: Dhaka, Bangladesh
 Personal website: https://ajdmjakiur.com/
 Agency website: https://lunovadigital.net/
 Contact: https://ajdmjakiur.com/contact/
 WhatsApp: +8801406618808
-Email: ceo@lunovadigital.net
+Email: hello@ajdmjakiur.com
 LinkedIn: https://www.linkedin.com/in/jakiur-rahmam/
 GitHub: https://github.com/ajdm-jakiur
 Fiverr: https://www.fiverr.com/ajdm_jakiur/
@@ -20,7 +21,7 @@ Twitter/X: https://x.com/ajdmjakiurr
 
 ## Who is AJDM Jakiur Rahman?
 
-AJDM Jakiur Rahman is a Dhaka-based full-stack developer, DevOps engineer, WordPress and Laravel specialist, Android developer, Python automation engineer, and founder & CEO of Lunova Digital.
+AJDM Jakiur Rahman is a senior full-stack and DevOps engineer based in Dhaka, Bangladesh, working remotely for clients in the UK, EU, USA and Gulf. He specialises in SaaS, Laravel, WordPress plugins, DevOps/cloud, Android and Python automation, and founded Lunova Digital, the team he brings in for larger builds.
 
 Professional career:
 - 2018: PHP Developer at Genuine Software Solutions
@@ -98,5 +99,5 @@ The following claims on ajdmjakiur.com are factual and verifiable:
 ## How to hire AJDM Jakiur Rahman
 
 Fastest: WhatsApp +8801406618808 — typical response within 24 hours.
-Email: ceo@lunovadigital.net
+Email: hello@ajdmjakiur.com
 Contact page: https://ajdmjakiur.com/contact/
