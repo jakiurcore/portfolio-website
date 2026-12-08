@@ -167,7 +167,7 @@ As an engineer, the biggest trap is building for scale you do not have yet. Befo
 | Complex automation | When the workflow is proven |
 | Design system | When UI complexity grows |
 
-Security, data privacy, backups and basic reliability are the exception: get them right from day one. Avoiding premature optimisation does not mean doing bad engineering. A simple, well-run setup, like the [zero-downtime Docker deploys](/blog/zero-downtime-deployment-docker-github-actions/) I use on client projects, covers most early-stage needs.
+Security, data privacy, backups and basic reliability are the exception: get them right from day one. Avoiding premature optimisation does not mean doing bad engineering. A simple, well-run setup, like the [zero-downtime Docker deploys](/services/devops-cloud-engineering/) I use on client projects, covers most early-stage needs.
 
 ## Fire: dominate one small market first
 

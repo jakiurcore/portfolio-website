@@ -62,7 +62,7 @@ Picture a software engineer who decides to build an AI-powered social network. S
 
 Now picture a different engineer who works with a few small businesses and notices they each spend three hours a day typing invoices by hand. A tool that turns three hours into five minutes is not a guess. It answers a problem you can watch happen.
 
-**Problem first, technology second.** Good engineering cannot rescue a product nobody needs, which is also why scoping an MVP well matters so much; I break down the numbers in [how much it costs to build a SaaS](/blog/cost-to-build-a-saas-2026/).
+**Problem first, technology second.** Good engineering cannot rescue a product nobody needs, which is also why scoping an MVP well matters so much; it is the first thing I work through with founders before any [SaaS build](/services/saas-development/).
 
 ## The well theory: few users who need it badly
 
@@ -216,7 +216,7 @@ A problem every agency knows: clients cannot describe what they want, developers
 <div style="flex:1 1 170px;border:2px solid #0E0E2C;border-radius:12px;padding:12px;background:#DFF5E8"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#0F6B37">STAGE 5 · SAAS</div>Expand to freelancers and product teams</div>
 </div>
 
-This is an illustration of the path, not a validated opportunity. Only real customer behaviour at stages 3 and 4 tells you whether it is worth stage 5, and stage 5 is where architecture choices like [multi-tenancy](/blog/laravel-saas-multi-tenancy-guide/) start to matter.
+This is an illustration of the path, not a validated opportunity. Only real customer behaviour at stages 3 and 4 tells you whether it is worth stage 5, and stage 5 is where architecture choices like [multi-tenancy in Laravel](/services/laravel-development/) start to matter.
 
 ## Score and validate your startup idea
 
