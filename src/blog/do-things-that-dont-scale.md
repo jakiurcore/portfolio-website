@@ -46,7 +46,7 @@ If you have not read it yet, start with my guide on [how to get startup ideas](/
 <div style="flex:1 1 140px;background:#FFE6DA;border:2px solid #0E0E2C;border-radius:12px;padding:12px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#B5400F;font-weight:700">03</div><strong>Deliver an exceptional experience</strong></div>
 <div style="flex:1 1 140px;background:#EFE6FF;border:2px solid #0E0E2C;border-radius:12px;padding:12px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5B2BB5;font-weight:700">04</div><strong>Learn and improve</strong></div>
 <div style="flex:1 1 140px;background:#DFF5E8;border:2px solid #0E0E2C;border-radius:12px;padding:12px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#0F6B37;font-weight:700">05</div><strong>Automate what's proven</strong></div>
-<div style="flex:1 1 140px;background:#0E0E2C;color:#F7F6FF;border:2px solid #0E0E2C;border-radius:12px;padding:12px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF8A57;font-weight:700">06</div><strong>Scale the business</strong></div>
+<div style="flex:1 1 140px;background:#0E0E2C;color:#F7F6FF;border:2px solid #0E0E2C;border-radius:12px;padding:12px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF8A57;font-weight:700">06</div><strong style="color:#F7F6FF">Scale the business</strong></div>
 </div>
 </div>
 
@@ -278,7 +278,7 @@ Graham ends with a reframe: a startup idea has two parts, not one.
 <div style="flex:0 0 auto;font-size:28px;font-weight:700">+</div>
 <div style="flex:1 1 200px;border:2px solid #0E0E2C;border-radius:14px;box-shadow:4px 4px 0 #0E0E2C;background:#FFE6DA;padding:14px"><strong>How will you get it started?</strong><div style="font-size:14px;color:#3A3A58">Sales, distribution, first customers</div></div>
 <div style="flex:0 0 auto;font-size:28px;font-weight:700">=</div>
-<div style="flex:1 1 200px;border:2px solid #0E0E2C;border-radius:14px;box-shadow:4px 4px 0 #0E0E2C;background:#0E0E2C;color:#F7F6FF;padding:14px"><strong>A complete startup strategy</strong></div>
+<div style="flex:1 1 200px;border:2px solid #0E0E2C;border-radius:14px;box-shadow:4px 4px 0 #0E0E2C;background:#0E0E2C;color:#F7F6FF;padding:14px"><strong style="color:#F7F6FF">A complete startup strategy</strong></div>
 </div>
 
 However good the product idea, if you cannot say how you will get your first ten customers, the strategy is unfinished. Technical founders have to learn sales, negotiation, distribution and customer psychology as well as code.

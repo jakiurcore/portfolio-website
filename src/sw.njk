@@ -1,0 +1,102 @@
+---
+permalink: /sw.js
+eleventyExcludeFromCollections: true
+---
+/* Service worker for ajdmjakiur.com — build {{ build.id }}
+   Pages: network first, so visitors always get the latest version; the copy is kept for offline reading.
+   CSS/JS: served from cache, refreshed in the background; every deploy ships a new worker and a fresh set.
+   Images and fonts: cache first, with a size cap. */
+'use strict';
+const VERSION = '{{ build.id }}';
+const STATIC = 'ajdm-static-' + VERSION;
+const PAGES = 'ajdm-pages';          // kept across deploys so saved articles stay readable offline
+const MEDIA = 'ajdm-media';
+const OFFLINE = '/offline/';
+const PRECACHE = [
+  '/', OFFLINE, '/blog/',
+  '/css/style.css', '/js/main.js', '/js/reader.js',
+  '/favicon.svg', '/manifest.webmanifest',
+  '/assets/images/icons/icon-192.png', '/assets/images/icons/icon-512.png'
+];
+const LIMITS = { [PAGES]: 60, [MEDIA]: 120 };
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(STATIC)
+      .then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const keep = new Set([STATIC, PAGES, MEDIA]);
+    for (const k of await caches.keys()) if (k.startsWith('ajdm-') && !keep.has(k)) await caches.delete(k);
+    if (self.registration.navigationPreload) await self.registration.navigationPreload.enable();
+    await self.clients.claim();
+  })());
+});
+
+async function trim(name) {
+  const max = LIMITS[name];
+  if (!max) return;
+  const c = await caches.open(name);
+  const keys = await c.keys();
+  for (let i = 0; i < keys.length - max; i++) await c.delete(keys[i]);
+}
+
+async function put(name, req, res) {
+  if (!res || !(res.ok || res.type === 'opaque')) return;
+  const c = await caches.open(name);
+  await c.put(req, res);
+  trim(name);
+}
+
+async function page(e) {
+  const req = e.request;
+  try {
+    const preload = await e.preloadResponse;
+    const res = preload || await fetch(req);
+    if (res.ok && res.headers.get('content-type')?.includes('text/html')) e.waitUntil(put(PAGES, req, res.clone()));
+    return res;
+  } catch (err) {
+    return (await caches.match(req, { ignoreSearch: true })) ||
+           (await caches.match(OFFLINE)) ||
+           new Response('<h1>Offline</h1>', { headers: { 'Content-Type': 'text/html' } });
+  }
+}
+
+async function staleWhileRevalidate(e, name) {
+  const cached = await caches.match(e.request);
+  const net = fetch(e.request).then((res) => { e.waitUntil(put(name, e.request, res.clone())); return res; }).catch(() => null);
+  if (cached) { e.waitUntil(net); return cached; }
+  return (await net) || Response.error();
+}
+
+async function cacheFirst(e, name) {
+  const cached = await caches.match(e.request);
+  if (cached) return cached;
+  try {
+    const res = await fetch(e.request);
+    e.waitUntil(put(name, e.request, res.clone()));
+    return res;
+  } catch (err) { return Response.error(); }
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || req.headers.has('range')) return;
+  const url = new URL(req.url);
+  const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (url.origin !== self.location.origin && !fonts) return;   // WhatsApp, Cal.com, analytics: straight to network
+  if (url.pathname === '/sw.js') return;
+
+  if (req.mode === 'navigate') return e.respondWith(page(e));
+  if (fonts) return e.respondWith(url.hostname === 'fonts.gstatic.com' ? cacheFirst(e, MEDIA) : staleWhileRevalidate(e, MEDIA));
+  if (/\.(css|js|webmanifest|json|xml)$/.test(url.pathname)) return e.respondWith(staleWhileRevalidate(e, STATIC));
+  if (/\.(png|jpe?g|webp|avif|gif|svg|ico|woff2?)$/.test(url.pathname)) return e.respondWith(cacheFirst(e, MEDIA));
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data === 'skipWaiting') self.skipWaiting();
+});

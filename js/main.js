@@ -161,4 +161,37 @@
     }
   }
 
+  /* ── Progressive Web App: offline support and install button ── */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => { /* site works fine without it */ });
+    });
+  }
+  (function installButton() {
+    const footer = document.querySelector('.footer-bottom');
+    if (!footer) return;
+    const ar = document.documentElement.lang === 'ar';
+    let deferred = null;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'install-app';
+    btn.hidden = true;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span>' + (ar ? 'ثبّت التطبيق واقرأ دون اتصال' : 'Install the app · read offline') + '</span>';
+    footer.appendChild(btn);
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener('click', async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      await deferred.userChoice.catch(() => null);
+      deferred = null;
+      btn.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => { btn.hidden = true; deferred = null; });
+  })();
+
 })();

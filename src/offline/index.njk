@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+permalink: /offline/
+title: "You're offline | AJDM Jakiur Rahman"
+description: "You're offline. Articles you have already opened are saved on this device and can still be read."
+robots: "noindex, follow"
+nav: ""
+waText: "Hi%20Jakiur%2C%20I%20want%20to%20discuss%20a%20project"
+eleventyExcludeFromCollections: true
+---
+<main id="main">
+  <section class="page-hero section hero-blue">
+    <div class="container pos-relative z-1 mw-820px">
+      <p class="section-label">Offline</p>
+      <h1 class="section-title c-hfff">You're offline</h1>
+      <p class="section-desc">This page isn't saved on your device yet. Articles you've already opened are, and you can read them right now.</p>
+    </div>
+  </section>
+  <section class="section section-white">
+    <div class="container mw-760px">
+      <h2 class="offline-heading">Saved on this device</h2>
+      <ul class="offline-list" id="offline-list"><li class="offline-empty">Looking for saved pages…</li></ul>
+      <p class="offline-actions"><button type="button" class="btn btn-primary" id="offline-retry">Try again</button></p>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var list = document.getElementById('offline-list');
+  document.getElementById('offline-retry').addEventListener('click', function () { location.reload(); });
+  window.addEventListener('online', function () { location.reload(); });
+  if (!('caches' in window)) { list.innerHTML = '<li class="offline-empty">Saved pages are not available in this browser.</li>'; return; }
+  caches.open('ajdm-pages').then(function (c) { return c.keys().then(function (keys) {
+    return Promise.all(keys.map(function (req) {
+      return c.match(req).then(function (res) { return res.text(); }).then(function (html) {
+        var t = new DOMParser().parseFromString(html, 'text/html').title || '';
+        var u = new URL(req.url);
+        return { url: u.pathname, title: t ? t.replace(/\s*\|\s*AJDM Jakiur Rahman\s*$/, '') : u.pathname, post: /^\/blog\/.+/.test(u.pathname) };
+      });
+    }));
+  }); }).then(function (pages) {
+    var seen = {};
+    pages = pages.filter(function (p) { if (seen[p.url] || p.url === '/offline/') return false; seen[p.url] = 1; return true; })
+                 .sort(function (a, b) { return b.post - a.post; });
+    if (!pages.length) { list.innerHTML = '<li class="offline-empty">Nothing saved yet. Pages you visit while online are saved here automatically.</li>'; return; }
+    var d = document.createElement('div');
+    list.innerHTML = pages.map(function (p) {
+      d.textContent = p.title; var title = d.innerHTML;
+      return '<li><a href="' + p.url + '"><span class="offline-kind">' + (p.post ? 'Article' : 'Page') + '</span>' + title + '</a></li>';
+    }).join('');
+  }).catch(function () { list.innerHTML = '<li class="offline-empty">Could not read saved pages.</li>'; });
+})();
+</script>
