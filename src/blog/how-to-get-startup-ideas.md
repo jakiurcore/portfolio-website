@@ -2,6 +2,8 @@
 title: "How to Get Startup Ideas: Paul Graham's Method, Applied"
 description: "How to get startup ideas the Paul Graham way: find real problems, aim for deep demand, and follow a 30-day plan, scorecard and problem journal."
 date: 2026-12-08
+cover: /assets/images/blog/how-to-get-startup-ideas.jpg
+coverAlt: "Cover for How to Get Startup Ideas: a puddle versus well diagram comparing many people with mild interest to few people with an urgent need"
 category: Founders
 focusKeyword: how to get startup ideas
 keywords:

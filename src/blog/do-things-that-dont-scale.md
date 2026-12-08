@@ -2,6 +2,8 @@
 title: "Do Things That Don't Scale: Paul Graham's Playbook"
 description: "Do things that don't scale: Paul Graham's playbook for getting your first users by hand, delighting them, and automating only what you've proven works."
 date: 2026-12-08
+cover: /assets/images/blog/do-things-that-dont-scale.jpg
+coverAlt: "Cover for Do Things That Don't Scale: a growth curve from 100 to 14,204 users and three steps, recruit by hand, delight every user, automate what's proven"
 category: Founders
 focusKeyword: do things that don't scale
 keywords:
