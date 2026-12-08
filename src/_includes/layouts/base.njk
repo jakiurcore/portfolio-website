@@ -57,6 +57,10 @@
   {{ preload | safe }}
 {%- endif %}
   <link rel="stylesheet" href="/css/style.css" />
+{%- if ogType == 'article' %}
+  <script>try{var r=JSON.parse(localStorage.getItem('ajdm-reader'));if(r&&r.open){var h=document.documentElement;h.classList.add('reader-pending');setTimeout(function(){h.classList.remove('reader-pending')},2500)}}catch(e){}</script>
+  <script src="/js/reader.js" defer></script>
+{%- endif %}
   <link rel="alternate" type="application/rss+xml" title="AJDM Jakiur Rahman — Blog" href="/feed.xml" />
 {%- if jsonld %}
 
