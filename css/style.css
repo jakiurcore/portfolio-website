@@ -972,6 +972,8 @@ html[lang="bn"] #reader{--rd-serif:Charter,'Bitstream Charter','Iowan Old Style'
 .post-lang a:hover{background:rgba(255,255,255,.14)}
 .post-lang a[aria-current]{background:#fff;color:var(--ink,#0E0E2C)}
 .post-lang a:focus-visible{outline:3px solid #FF6B2C;outline-offset:2px}
+.card-bn{font-family:"Hind Siliguri",var(--font-body);font-size:.95rem;font-weight:600;color:#B5400F;text-decoration:none}
+.card-bn:hover{text-decoration:underline}
 .post-lang-note{margin:.6rem 0 0;font-size:.875rem;color:rgba(255,255,255,.7)}
 
 /* ── Arabic / RTL ─────────────────────────────────────────────── */

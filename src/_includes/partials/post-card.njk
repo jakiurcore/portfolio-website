@@ -18,6 +18,12 @@
                 <a href="{{ site.url }}{{ p.url }}" class="c-inherit td-none">{{ p.data.ogTitle or p.data.title }}</a>
               </{{ hx }}>
               <p class="{{ "fs-d875rem c-h52525b lh-1d6" if compact else "fs-d9rem c-h52525b lh-1d65" }} mb-1rem flex-1">{{ p.data.feedDescription or p.data.description }}</p>
-              <a href="{{ site.url }}{{ p.url }}" class="d-inline-flex ai-center gap-d375rem fs-d875rem fw-600 c-h2563eb td-none">Read article →</a>
+              {%- set bnCard = p.url | arVersion(collections.bn) %}
+              <div class="d-flex fw2-wrap ai-center gap-d5rem-1rem">
+                <a href="{{ site.url }}{{ p.url }}" class="d-inline-flex ai-center gap-d375rem fs-d875rem fw-600 c-h2563eb td-none">Read article →</a>
+                {%- if bnCard %}
+                <a href="{{ bnCard }}" hreflang="bn" lang="bn" data-lang="bn" class="card-bn">বাংলায় পড়ুন →</a>
+                {%- endif %}
+              </div>
             </div>
           </article>
