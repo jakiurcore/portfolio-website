@@ -4,6 +4,7 @@
 // Collection tags must be plain data: computed tags don't feed collections reliably.
 const { tags: _postsTag, ...base } = require("../blog/blog.11tydata.js").eleventyComputed;
 const SITE = "https://ajdmjakiur.com";
+const prod = process.env.ELEVENTY_ENV === "production";
 const words = (raw = "") =>
   raw.replace(/^---[\s\S]*?---/, "").replace(/<[^>]+>|[#*`>_\-\[\]()]/g, " ").split(/\s+/).filter(Boolean).length;
 
@@ -13,7 +14,8 @@ module.exports = {
   tags: ["bn"],
   eleventyComputed: {
     ...base,
-    permalink: (d) => `/bn/blog/${d.page.fileSlug}/`,
+    permalink: (d) => (d.draft && prod ? false : `/bn/blog/${d.page.fileSlug}/`),
+    eleventyExcludeFromCollections: (d) => (d.draft && prod ? true : d.eleventyExcludeFromCollections),
     headTitle: (d) => `${d.title} | AJDM Jakiur Rahman`,
     waText: () => "Hi%20Jakiur%2C%20I%20read%20your%20Bangla%20article%20and%20want%20to%20discuss%20a%20project",
     // Bangla runs a little slower to read than English.

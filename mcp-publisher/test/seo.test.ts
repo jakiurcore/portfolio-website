@@ -54,3 +54,34 @@ test("image size sniffing", () => {
   new DataView(png.buffer).setUint32(20, 675);
   assert.deepEqual(imageSize(png), { type: "png", width: 1200, height: 675 });
 });
+
+import { readFileSync } from "node:fs";
+import { checkTranslation } from "../src/seo.ts";
+import { toBanglaMarkdown, fromBanglaMarkdown } from "../src/post.ts";
+
+test("the published Bangla article round-trips and passes the translation check", () => {
+  const enSrc = readFileSync(new URL("../../src/blog/how-to-get-startup-ideas.md", import.meta.url), "utf8");
+  const bnSrc = readFileSync(new URL("../../src/bn/blog/how-to-get-startup-ideas.md", import.meta.url), "utf8");
+  const en = fromMarkdown("how-to-get-startup-ideas", enSrc);
+  const bn = fromBanglaMarkdown("how-to-get-startup-ideas", bnSrc);
+  assert.equal(bn.title.startsWith("স্টার্টআপ"), true);
+  const again = fromBanglaMarkdown(bn.slug, toBanglaMarkdown(bn));
+  assert.deepEqual({ ...again, cover: bn.cover }, bn);
+  assert.match(toBanglaMarkdown(bn), /translationOf: \/blog\/how-to-get-startup-ideas\//);
+  const siteWith = { ...site, pages: [...site.pages, { url: "/services/saas-development/", title: "SaaS" }, { url: "/services/laravel-development/", title: "Laravel" }, { url: "/services/custom-crm-erp-development/", title: "CRM" }] };
+  const r = checkTranslation(bn, en, siteWith);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.warnings, []);
+});
+
+test("a broken Bangla translation is blocked", () => {
+  const r = checkTranslation(
+    { slug: "x", title: "English title only", description: "short", lead: "", body: "# Title\n\nঢাকা থেকে লেখা। [x](/nope/)", faq: [{ q: "", a: "" }] },
+    null,
+    site,
+  );
+  const all = r.errors.join("\n");
+  for (const s of ["no English article", "no Bangla text", "description", "lead", "H1", "ঢাকা", "does not exist", "question and an answer"]) {
+    assert.ok(all.includes(s), `missing error about ${s}\n${all}`);
+  }
+});

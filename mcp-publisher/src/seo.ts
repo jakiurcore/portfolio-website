@@ -332,3 +332,80 @@ export function checkArticle(a: Article, site: SiteIndex, opts: { isNew: boolean
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Bangla translations (/bn/blog/<slug>/). The English article carries the SEO
+// targeting; the Bangla page is a faithful translation of it, so the checks are
+// about completeness and safety rather than keywords.
+export type Translation = {
+  slug: string; // same slug as the English article
+  title: string;
+  description: string;
+  lead: string;
+  body: string;
+  category?: string; // display label, e.g. "ফাউন্ডার"
+  keywords?: string[];
+  faq?: Faq[];
+  coverAlt?: string;
+};
+
+const BN_FORBIDDEN = [/ঢাকা/, /বাংলাদেশ/];
+const hasBangla = (s: string) => /[ঀ-৿]/.test(s);
+
+export function checkTranslation(t: Translation, en: Article | null, site: SiteIndex): Report {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const err = (m: string) => errors.push(m);
+  const warn = (m: string) => warnings.push(m);
+  const body = t.body ?? "";
+
+  if (!en) err(`There is no English article "${t.slug}". Publish the English version first; the Bangla page is its translation.`);
+  if (!t.title?.trim()) err("Bangla title is missing.");
+  else if (!hasBangla(t.title)) err("Bangla title has no Bangla text. Translate the title.");
+  else if (t.title.length > 120) warn(`Bangla title is ${t.title.length} characters; keep it under about 90.`);
+  if (/\|/.test(t.title ?? "")) err('Do not add "| brand" to the title.');
+  const dl = t.description?.trim().length ?? 0;
+  if (dl < 50) err(`Bangla description is ${dl} characters; write a full sentence of 80-180 characters.`);
+  else if (dl > 250) warn(`Bangla description is ${dl} characters; keep it under about 180.`);
+  if (!t.lead?.trim()) err("Bangla lead is missing. Translate the English lead.");
+  if (!hasBangla(body)) err("Bangla body has no Bangla text.");
+
+  const hs = headings(body);
+  if (hs.some((h) => h.level === 1)) err("Remove the # H1 from the body; the title is the H1.");
+  const firstLine = body.trim().split("\n")[0] ?? "";
+  if (!/^##\s/.test(firstLine)) err("Body must start with a ## H2 heading, like the English article.");
+
+  for (const re of [...BN_FORBIDDEN, /\bdhaka\b/i, /\bbangladesh(i)?\b/i]) {
+    if (re.test(`${t.title} ${t.description} ${t.lead} ${body}`)) err(`Do not mention the author's city or country (${re.source}). Say "remote" if location matters.`);
+  }
+
+  // Links: same rules as English, plus other Bangla pages that exist.
+  const known = new Set([...site.posts.map((p) => p.url), ...site.pages.map((p) => p.url), `/bn/blog/${t.slug}/`]);
+  let internal = 0;
+  for (const href of links(body)) {
+    if (href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) continue;
+    const p = internalPath(href);
+    if (p) {
+      internal++;
+      if (!known.has(p) && !/\.[a-z0-9]+$/i.test(p)) err(`Internal link ${href} goes to a page that does not exist. Link the English page, or /bn/blog/<slug>/ only if that Bangla page exists.`);
+    } else if (!/^https?:\/\//.test(href)) err(`Link "${href}" is not a full URL or a site path starting with /.`);
+  }
+
+  if (en) {
+    const enH2 = headings(en.body).filter((h) => h.level === 2).length;
+    const bnH2 = hs.filter((h) => h.level === 2).length;
+    if (bnH2 !== enH2) warn(`English has ${enH2} ## sections, Bangla has ${bnH2}. Translate every section so both versions match.`);
+    const enFaq = en.faq?.length ?? 0;
+    const bnFaq = t.faq?.length ?? 0;
+    if (enFaq && bnFaq !== enFaq) warn(`English has ${enFaq} FAQ items, Bangla has ${bnFaq}. Translate all of them.`);
+    const enLinks = links(en.body).filter((h) => internalPath(h)).length;
+    if (internal < Math.min(3, enLinks)) warn(`Bangla body has ${internal} internal link(s); keep the English article's links.`);
+    if (en.cover && !t.coverAlt) warn("No Bangla coverAlt; the English alt text will be shown. Translate it.");
+  }
+  for (const f of t.faq ?? []) {
+    if (!f.q?.trim() || !f.a?.trim()) err("Every Bangla FAQ item needs a question and an answer.");
+  }
+
+  const score = Math.max(0, 100 - errors.length * 20 - warnings.length * 5);
+  return { ok: errors.length === 0, score, errors, warnings, stats: { words: countWords(body), h2: hs.filter((h) => h.level === 2).length, internalLinks: internal, faq: t.faq?.length ?? 0 } };
+}

@@ -36,11 +36,20 @@ ${CATEGORIES.map((c) => `- ${c}`).join("\n")}
 - 1200x675 (16:9) JPG/PNG/WebP under 1.5 MB, passed as cover_image_url (a public https URL). It becomes the social preview.
 - coverAlt describes what the image shows.
 
+## Languages: English, and optionally Bangla
+- Every article is written in English first; the English page carries the SEO (title, keyword, slug).
+- An article can also have a Bangla version at /bn/blog/<slug>/. Readers switch with an English/বাংলা button, and the site remembers the reader's choice.
+- Ask the author once whether they want English only or English + Bangla. Their answer is remembered (see "Language default" at the end of this guide) and used for later articles until they change it. To change it: set_language_default, or pass languages to publish_article.
+- The Bangla version is a faithful translation, not a new article: same ## sections in the same order, same tables, diagrams (translate the text inside them), checklists, FAQ items and links. Natural, everyday Bangla; keep common tech terms in English (SaaS, MVP, API, Laravel). Bangla digits are fine in prose.
+- Links in the Bangla body: keep the English /services/ and /contact/ links; link another article's /bn/blog/<slug>/ only if that Bangla page exists (list_site_pages shows banglaVersion).
+- Same location rule in Bangla: never mention ঢাকা or বাংলাদেশ for the author.
+
 ## Workflow
 1. get_writing_guide (this) and list_site_pages.
 2. Draft. Run check_article and fix every error and as many warnings as possible.
-3. Show the draft to the author for real experience and approval.
-4. publish_article (or draft: true to save without publishing). The site rebuilds in about 1-2 minutes; publish_status confirms it is live.
+3. Show the draft to the author for real experience and approval. Confirm the language choice (English only, or English + Bangla).
+4. publish_article with languages, plus bangla (the translation) when publishing both. Or draft: true to save without publishing. The site rebuilds in about 1-2 minutes; publish_status confirms it is live.
+5. To add or fix a Bangla version later: get_article (language: bangla) and publish_bangla_version.
 
 ## Body template
 \`\`\`markdown

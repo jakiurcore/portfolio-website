@@ -1,6 +1,6 @@
 // Turn an Article into the Markdown file Eleventy builds (src/blog/<slug>.md), and back.
 import { parse, stringify } from "yaml";
-import type { Article } from "./seo.ts";
+import type { Article, Translation } from "./seo.ts";
 
 export type StoredArticle = Article & { draft?: boolean };
 
@@ -76,4 +76,47 @@ export function imageSize(b: Uint8Array): { type: "png" | "jpg" | "webp"; width:
     }
   }
   return null;
+}
+
+// Bangla translation file: src/bn/blog/<slug>.md, linked to /blog/<slug>/ by translationOf.
+export type StoredTranslation = Translation & { date: string; updated?: string; cover?: string; draft?: boolean };
+
+export function toBanglaMarkdown(t: StoredTranslation): string {
+  const fm: Record<string, unknown> = {
+    title: t.title,
+    description: t.description,
+    date: t.date,
+    ...(t.updated && t.updated !== t.date ? { updated: t.updated } : {}),
+    translationOf: `/blog/${t.slug}/`,
+    ...(t.cover ? { cover: t.cover, coverAlt: t.coverAlt ?? "" } : {}),
+    category: t.category || "ব্লগ",
+    keywords: t.keywords ?? [],
+    lead: t.lead,
+    ...(t.faq?.length ? { faq: t.faq.map((f) => ({ q: f.q.trim(), a: f.a.trim() })) } : {}),
+    ...(t.draft ? { draft: true } : {}),
+    templateEngineOverride: "md",
+  };
+  return `---\n${stringify(fm, { lineWidth: 0 })}---\n\n${t.body.trim()}\n`;
+}
+
+export function fromBanglaMarkdown(slug: string, src: string): StoredTranslation {
+  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(src);
+  if (!m) throw new Error("File has no front matter");
+  const fm = parse(m[1]) ?? {};
+  const iso = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : undefined);
+  return {
+    slug,
+    title: fm.title ?? "",
+    description: fm.description ?? "",
+    date: iso(fm.date) ?? "",
+    updated: iso(fm.updated),
+    cover: fm.cover,
+    coverAlt: fm.coverAlt,
+    category: fm.category,
+    keywords: fm.keywords ?? [],
+    lead: fm.lead ?? "",
+    faq: fm.faq ?? [],
+    draft: !!fm.draft,
+    body: m[2].trim(),
+  };
 }
