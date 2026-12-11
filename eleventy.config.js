@@ -11,9 +11,14 @@ function postKeywords(p) {
 
 module.exports = function (eleventyConfig) {
   const slugify = eleventyConfig.getFilter("slugify");
+  // Bangla headings: slugify() would strip every letter, so keep Unicode letters and marks.
+  const anchorSlug = (s) =>
+    /[\u0980-\u09FF]/.test(s)
+      ? s.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s-]/gu, "").replace(/\s+/g, "-").replace(/-+/g, "-")
+      : slugify(s);
   eleventyConfig.setLibrary(
     "md",
-    markdownIt({ html: true, typographer: true }).use(markdownItAnchor, { level: [2, 3], slugify: (s) => slugify(s), tabIndex: false })
+    markdownIt({ html: true, typographer: true }).use(markdownItAnchor, { level: [2, 3], slugify: anchorSlug, tabIndex: false })
   );
 
   // Table of contents from the rendered <h2 id="..."> headings.
@@ -35,9 +40,11 @@ module.exports = function (eleventyConfig) {
   // RFC 822 date for RSS.
   eleventyConfig.addFilter("rfc822", (d) => new Date(d).toUTCString().replace("GMT", "+0000"));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
-  eleventyConfig.addFilter("longDate", (d) =>
-    new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  eleventyConfig.addFilter("longDate", (d, lang) =>
+    new Date(d).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
   );
+  // Western digits -> Bangla digits.
+  eleventyConfig.addFilter("bnNum", (n) => String(n).replace(/\d/g, (x) => "০১২৩৪৫৬৭৮৯"[x]));
   eleventyConfig.addFilter("head", (arr, n) => arr.slice(0, n));
 
   // Rebuild a JSON-LD ItemList from the posts collection so it never goes stale.

@@ -195,3 +195,14 @@
   })();
 
 })();
+
+/* ── Article language: remember English / বাংলা choice ──
+   Picking বাংলা on an article sends later English articles that have a
+   Bangla version straight to it (see the inline script in base.njk). */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-lang]');
+  if (!a) return;
+  var l = a.getAttribute('data-lang');
+  if (l !== 'bn' && l !== 'en') return;
+  try { localStorage.setItem('ajdm-lang', l); } catch (err) { /* private mode */ }
+});

@@ -955,6 +955,25 @@ picture{display:contents}
 .card .d-flex.fs-d75rem{flex-wrap:wrap;row-gap:2px}
 .card .d-flex.fs-d75rem > *{white-space:nowrap}
 
+/* ── Bangla articles (/bn/blog/) ──────────────────────────────────
+   Latin text keeps Inter / Space Grotesk; Bengali glyphs fall through to Hind Siliguri. */
+html[lang="bn"]{--font-body:"Inter","Hind Siliguri",system-ui,sans-serif;--font-display:"Space Grotesk","Hind Siliguri",system-ui,sans-serif}
+html[lang="bn"] body,html[lang="bn"] button{font-family:var(--font-body)}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .section-title{font-family:var(--font-display);letter-spacing:0;line-height:1.35}
+html[lang="bn"] .section-label{letter-spacing:.02em}
+html[lang="bn"] .blog-body{line-height:1.85;font-size:1.05em}
+html[lang="bn"] .blog-body [style*="Space Grotesk"]{font-family:var(--font-display)!important}
+html[lang="bn"] #reader{--rd-serif:Charter,'Bitstream Charter','Iowan Old Style',Cambria,Georgia,"Hind Siliguri",serif}
+
+/* English / বাংলা switch in the article hero */
+.post-lang{display:inline-flex;margin-top:1.1rem;padding:4px;gap:4px;border:2px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(14,14,44,.25)}
+.post-lang a{display:inline-flex;align-items:center;min-height:40px;padding:6px 18px;border-radius:999px;font-weight:700;font-size:.95rem;color:#fff;text-decoration:none;line-height:1}
+.post-lang a[lang="bn"]{font-family:"Hind Siliguri",var(--font-body);font-size:1.02rem}
+.post-lang a:hover{background:rgba(255,255,255,.14)}
+.post-lang a[aria-current]{background:#fff;color:var(--ink,#0E0E2C)}
+.post-lang a:focus-visible{outline:3px solid #FF6B2C;outline-offset:2px}
+.post-lang-note{margin:.6rem 0 0;font-size:.875rem;color:rgba(255,255,255,.7)}
+
 /* ── Arabic / RTL ─────────────────────────────────────────────── */
 html[lang="ar"]{--font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-display:"IBM Plex Sans Arabic",system-ui,sans-serif}
 html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] textarea{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}

@@ -41,6 +41,39 @@
   }
   function save() { store.set(KEY, JSON.stringify(prefs)); }
 
+  /* ── UI text: English, or Bangla on /bn/ pages ── */
+  var BN = (root.getAttribute('lang') || '').slice(0, 2) === 'bn';
+  var T = BN ? {
+    auto: 'অটো', autoD: 'ডিভাইস অনুযায়ী', light: 'লাইট', lightD: 'উজ্জ্বল কাগজ', sepia: 'সেপিয়া', sepiaD: 'উষ্ণ, চোখে আরাম', dark: 'ডার্ক', darkD: 'রাতে পড়ার জন্য',
+    settings: 'পড়ার সেটিংস', closeSettings: 'সেটিংস বন্ধ করুন', preview: 'ভালো আইডিয়া আসে আসল সমস্যা থেকে। আপনার আর্টিকেল এভাবে দেখাবে।',
+    colours: 'রং', textSize: 'লেখার সাইজ', smaller: 'ছোট', bigger: 'বড়', smallerL: 'লেখা ছোট করুন', biggerL: 'লেখা বড় করুন',
+    fontStyle: 'ফন্টের ধরন', modern: 'আধুনিক', modernD: 'পরিষ্কার স্যান্স-সেরিফ', classic: 'ক্লাসিক', classicD: 'বইয়ের মতো সেরিফ',
+    lineSpacing: 'লাইনের ফাঁক', tight: 'ঘন', normal: 'স্বাভাবিক', airy: 'খোলামেলা',
+    pageWidth: 'পাতার প্রস্থ', narrow: 'সরু', medium: 'মাঝারি', wide: 'চওড়া',
+    reset: 'রিসেট', saved: 'এই ডিভাইসে সেভ হয়েছে', done: 'ঠিক আছে',
+    readerLabel: 'রিডিং মোড: ', exit: 'রিডিং মোড থেকে বের হন', read: ' পড়া হয়েছে', finished: 'শেষ',
+    minLeft: function (n) { return n + ' মিনিট বাকি'; }, minRead: function (n) { return n + ' মিনিটের পড়া'; }, words: function (n) { return n + ' শব্দ'; },
+    end: 'আপনি শেষ পর্যন্ত পৌঁছেছেন। পড়ার জন্য ধন্যবাদ।', backFull: 'পুরো পাতায় ফিরে যান',
+    tip: '<strong>টিপ:</strong> এই বাটনগুলো দিয়ে লেখার সাইজ আর রং বদলান। আপনার পছন্দ মনে রাখা হবে।', gotIt: 'বুঝেছি',
+    controls: 'পড়ার কন্ট্রোল', settingsBtn: 'সেটিংস', toLight: 'লাইট রঙে যান', toDark: 'ডার্ক রঙে যান', px: ' পিক্সেল',
+    faq: 'সাধারণ প্রশ্ন', open: 'রিডিং মোড খুলুন', openD: 'বড় লেখা · ডার্ক মোড · কোনো বিক্ষেপ নেই', float: 'রিডিং মোড'
+  } : {
+    auto: 'Auto', autoD: 'Follows your device', light: 'Light', lightD: 'Bright paper', sepia: 'Sepia', sepiaD: 'Warm, easy on eyes', dark: 'Dark', darkD: 'For night reading',
+    settings: 'Reading settings', closeSettings: 'Close settings', preview: 'Good ideas come from real problems. This is how your article will look.',
+    colours: 'Colours', textSize: 'Text size', smaller: 'Smaller', bigger: 'Bigger', smallerL: 'Make text smaller', biggerL: 'Make text bigger',
+    fontStyle: 'Font style', modern: 'Modern', modernD: 'Clean sans-serif', classic: 'Classic', classicD: 'Book-style serif',
+    lineSpacing: 'Line spacing', tight: 'Tight', normal: 'Normal', airy: 'Airy',
+    pageWidth: 'Page width', narrow: 'Narrow', medium: 'Medium', wide: 'Wide',
+    reset: 'Reset', saved: 'Saved on this device', done: 'Done',
+    readerLabel: 'Reading mode: ', exit: 'Exit reading mode', read: ' read', finished: 'finished',
+    minLeft: function (n) { return n + ' min left'; }, minRead: function (n) { return n + ' min read'; }, words: function (n) { return n + ' words'; },
+    end: 'You reached the end. Thanks for reading.', backFull: 'Back to the full page',
+    tip: '<strong>Tip:</strong> use these buttons to change the text size and colours. Your choice is remembered.', gotIt: 'Got it',
+    controls: 'Reading controls', settingsBtn: 'Settings', toLight: 'Switch to light colours', toDark: 'Switch to dark colours', px: ' pixels',
+    faq: 'Frequently asked', open: 'Open reading mode', openD: 'Bigger text · dark mode · no distractions', float: 'Reading mode'
+  };
+  var num = function (n) { return BN ? String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(n); };
+
   var prefs = load();
   var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -51,8 +84,9 @@
   var dateText = timeEl ? timeEl.textContent.trim() : '';
   var dateIso = timeEl ? timeEl.getAttribute('datetime') : '';
   var words = ((source.textContent || '').match(/\S+/g) || []).length;
+  var minEl = hero && hero.querySelector('[data-minutes]');
   var shown = hero && /(\d+)\s*min read/.exec(hero.textContent);
-  var minutes = shown ? +shown[1] : Math.max(1, Math.ceil(words / 220));
+  var minutes = minEl ? +minEl.getAttribute('data-minutes') : shown ? +shown[1] : Math.max(1, Math.ceil(words / 220));
   var pathKey = location.pathname;
   var titleText = titleEl.textContent.trim();
 
@@ -80,10 +114,10 @@
 
   /* ── Settings sheet pieces ── */
   var THEMES = [
-    ['system', 'Auto', 'Follows your device'],
-    ['light', 'Light', 'Bright paper'],
-    ['sepia', 'Sepia', 'Warm, easy on eyes'],
-    ['dark', 'Dark', 'For night reading']
+    ['system', T.auto, T.autoD],
+    ['light', T.light, T.lightD],
+    ['sepia', T.sepia, T.sepiaD],
+    ['dark', T.dark, T.darkD]
   ];
   var cards = function (name, legend, items) {
     return '<fieldset class="rd-group"><legend>' + legend + '</legend><div class="rd-cards rd-cards-' + items.length + '">' +
@@ -100,50 +134,50 @@
 
   var sheet =
     '<div class="rd-sheet" id="rd-sheet" role="dialog" aria-modal="false" aria-labelledby="rd-sheet-title" hidden>' +
-      '<div class="rd-sheet-head"><h2 id="rd-sheet-title">Reading settings</h2>' +
-        '<button type="button" class="rd-close-sheet" aria-label="Close settings">' + icon('close', 20) + '</button></div>' +
+      '<div class="rd-sheet-head"><h2 id="rd-sheet-title">' + T.settings + '</h2>' +
+        '<button type="button" class="rd-close-sheet" aria-label="' + T.closeSettings + '">' + icon('close', 20) + '</button></div>' +
       '<div class="rd-sheet-body">' +
-        '<div class="rd-preview" aria-hidden="true"><p class="rd-preview-text">Good ideas come from real problems. This is how your article will look.</p></div>' +
-        cards('theme', 'Colours', THEMES.map(function (t) {
+        '<div class="rd-preview" aria-hidden="true"><p class="rd-preview-text">' + T.preview + '</p></div>' +
+        cards('theme', T.colours, THEMES.map(function (t) {
           return [t[0], '<span class="rd-swatch rd-swatch-' + t[0] + '">Aa</span><strong>' + t[1] + '</strong><small>' + t[2] + '</small>'];
         })) +
-        '<fieldset class="rd-group"><legend>Text size</legend>' +
+        '<fieldset class="rd-group"><legend>' + T.textSize + '</legend>' +
           '<div class="rd-stepper">' +
-            '<button type="button" class="rd-step rd-smaller" aria-label="Make text smaller"><span class="rd-a rd-a-sm">A</span><span>Smaller</span></button>' +
+            '<button type="button" class="rd-step rd-smaller" aria-label="' + T.smallerL + '"><span class="rd-a rd-a-sm">A</span><span>' + T.smaller + '</span></button>' +
             '<output class="rd-size-out" aria-live="polite"></output>' +
-            '<button type="button" class="rd-step rd-bigger" aria-label="Make text bigger"><span class="rd-a rd-a-lg">A</span><span>Bigger</span></button>' +
+            '<button type="button" class="rd-step rd-bigger" aria-label="' + T.biggerL + '"><span class="rd-a rd-a-lg">A</span><span>' + T.bigger + '</span></button>' +
           '</div>' +
-          '<input type="range" class="rd-size" min="0" max="' + (SIZES.length - 1) + '" step="1" aria-label="Text size">' +
+          '<input type="range" class="rd-size" min="0" max="' + (SIZES.length - 1) + '" step="1" aria-label="' + T.textSize + '">' +
         '</fieldset>' +
-        cards('font', 'Font style', [
-          ['sans', '<span class="rd-font-sample" style="font-family:var(--font-body)">Aa</span><strong>Modern</strong><small>Clean sans-serif</small>'],
-          ['serif', '<span class="rd-font-sample" style="font-family:var(--rd-serif)">Aa</span><strong>Classic</strong><small>Book-style serif</small>']
+        cards('font', T.fontStyle, [
+          ['sans', '<span class="rd-font-sample" style="font-family:var(--font-body)">Aa</span><strong>' + T.modern + '</strong><small>' + T.modernD + '</small>'],
+          ['serif', '<span class="rd-font-sample" style="font-family:var(--rd-serif)">Aa</span><strong>' + T.classic + '</strong><small>' + T.classicD + '</small>']
         ]) +
-        cards('leading', 'Line spacing', [
-          ['compact', lines(3, [100, 90, 70]) + '<strong>Tight</strong>'],
-          ['normal', lines(6, [100, 90, 70]) + '<strong>Normal</strong>'],
-          ['relaxed', lines(9, [100, 90, 70]) + '<strong>Airy</strong>']
+        cards('leading', T.lineSpacing, [
+          ['compact', lines(3, [100, 90, 70]) + '<strong>' + T.tight + '</strong>'],
+          ['normal', lines(6, [100, 90, 70]) + '<strong>' + T.normal + '</strong>'],
+          ['relaxed', lines(9, [100, 90, 70]) + '<strong>' + T.airy + '</strong>']
         ]) +
-        cards('width', 'Page width', [
-          ['narrow', '<span class="rd-width" aria-hidden="true"><i style="width:45%"></i></span><strong>Narrow</strong>'],
-          ['standard', '<span class="rd-width" aria-hidden="true"><i style="width:65%"></i></span><strong>Medium</strong>'],
-          ['wide', '<span class="rd-width" aria-hidden="true"><i style="width:88%"></i></span><strong>Wide</strong>']
+        cards('width', T.pageWidth, [
+          ['narrow', '<span class="rd-width" aria-hidden="true"><i style="width:45%"></i></span><strong>' + T.narrow + '</strong>'],
+          ['standard', '<span class="rd-width" aria-hidden="true"><i style="width:65%"></i></span><strong>' + T.medium + '</strong>'],
+          ['wide', '<span class="rd-width" aria-hidden="true"><i style="width:88%"></i></span><strong>' + T.wide + '</strong>']
         ]) +
       '</div>' +
       '<div class="rd-sheet-foot">' +
-        '<button type="button" class="rd-reset">Reset</button>' +
-        '<p class="rd-saved">' + icon('check', 16) + ' Saved on this device</p>' +
-        '<button type="button" class="rd-done">Done</button>' +
+        '<button type="button" class="rd-reset">' + T.reset + '</button>' +
+        '<p class="rd-saved">' + icon('check', 16) + ' ' + T.saved + '</p>' +
+        '<button type="button" class="rd-done">' + T.done + '</button>' +
       '</div>' +
     '</div>';
 
   /* ── Reader shell ── */
-  var reader = el('div', { id: 'reader', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Reading mode: ' + titleText, hidden: '' });
+  var reader = el('div', { id: 'reader', role: 'dialog', 'aria-modal': 'true', 'aria-label': T.readerLabel + titleText, hidden: '' });
   reader.innerHTML =
     '<div class="rd-top">' +
-      '<button type="button" class="rd-exit">' + icon('back', 20) + '<span>Exit reading mode</span></button>' +
+      '<button type="button" class="rd-exit">' + icon('back', 20) + '<span>' + T.exit + '</span></button>' +
       '<p class="rd-top-title" aria-hidden="true">' + esc(titleText) + '</p>' +
-      '<p class="rd-status"><span class="rd-pct">0%</span> read<span class="rd-left-wrap"> · <span class="rd-left">' + minutes + ' min left</span></span></p>' +
+      '<p class="rd-status"><span class="rd-pct">' + num(0) + '%</span>' + T.read + '<span class="rd-left-wrap"> · <span class="rd-left">' + T.minLeft(num(minutes)) + '</span></span></p>' +
       '<div class="rd-progress" aria-hidden="true"><span></span></div>' +
     '</div>' +
     '<div class="rd-scroll" tabindex="-1"><article class="rd-article">' +
@@ -152,20 +186,20 @@
         '<h1 id="rd-title">' + esc(titleText) + '</h1>' +
         '<p class="rd-meta"><span>AJDM Jakiur Rahman</span>' +
           (dateText ? '<span aria-hidden="true">·</span><time datetime="' + esc(dateIso) + '">' + esc(dateText) + '</time>' : '') +
-          '<span aria-hidden="true">·</span><span>' + minutes + ' min read</span>' +
-          '<span aria-hidden="true">·</span><span>' + words.toLocaleString('en-GB') + ' words</span></p>' +
+          '<span aria-hidden="true">·</span><span>' + T.minRead(num(minutes)) + '</span>' +
+          '<span aria-hidden="true">·</span><span>' + T.words(BN ? words.toLocaleString('bn-BD') : words.toLocaleString('en-GB')) + '</span></p>' +
       '</header>' +
       '<div class="rd-body"></div>' +
-      '<footer class="rd-foot"><p>You reached the end. Thanks for reading.</p>' +
-        '<button type="button" class="rd-exit-end">' + icon('back', 18) + '<span>Back to the full page</span></button></footer>' +
+      '<footer class="rd-foot"><p>' + T.end + '</p>' +
+        '<button type="button" class="rd-exit-end">' + icon('back', 18) + '<span>' + T.backFull + '</span></button></footer>' +
     '</article></div>' +
-    '<div class="rd-tip" role="note" hidden><p><strong>Tip:</strong> use these buttons to change the text size and colours. Your choice is remembered.</p>' +
-      '<button type="button" class="rd-tip-ok">Got it</button></div>' +
-    '<nav class="rd-dock" aria-label="Reading controls">' +
-      '<button type="button" class="rd-dock-btn rd-smaller" aria-label="Make text smaller"><span class="rd-a rd-a-sm" aria-hidden="true">A</span><span class="rd-label">Smaller</span></button>' +
-      '<button type="button" class="rd-dock-btn rd-bigger" aria-label="Make text bigger"><span class="rd-a rd-a-lg" aria-hidden="true">A</span><span class="rd-label">Bigger</span></button>' +
-      '<button type="button" class="rd-dock-btn rd-theme-quick"><span class="rd-ico-dark">' + icon('moon') + '</span><span class="rd-ico-light">' + icon('sun') + '</span><span class="rd-label rd-theme-label">Dark</span></button>' +
-      '<button type="button" class="rd-dock-btn rd-settings-btn" aria-expanded="false" aria-controls="rd-sheet">' + icon('sliders') + '<span class="rd-label">Settings</span></button>' +
+    '<div class="rd-tip" role="note" hidden><p>' + T.tip + '</p>' +
+      '<button type="button" class="rd-tip-ok">' + T.gotIt + '</button></div>' +
+    '<nav class="rd-dock" aria-label="' + T.controls + '">' +
+      '<button type="button" class="rd-dock-btn rd-smaller" aria-label="' + T.smallerL + '"><span class="rd-a rd-a-sm" aria-hidden="true">A</span><span class="rd-label">' + T.smaller + '</span></button>' +
+      '<button type="button" class="rd-dock-btn rd-bigger" aria-label="' + T.biggerL + '"><span class="rd-a rd-a-lg" aria-hidden="true">A</span><span class="rd-label">' + T.bigger + '</span></button>' +
+      '<button type="button" class="rd-dock-btn rd-theme-quick"><span class="rd-ico-dark">' + icon('moon') + '</span><span class="rd-ico-light">' + icon('sun') + '</span><span class="rd-label rd-theme-label">' + T.dark + '</span></button>' +
+      '<button type="button" class="rd-dock-btn rd-settings-btn" aria-expanded="false" aria-controls="rd-sheet">' + icon('sliders') + '<span class="rd-label">' + T.settingsBtn + '</span></button>' +
     '</nav>' +
     sheet;
 
@@ -184,7 +218,7 @@
   });
   var faqs = document.querySelectorAll('.faq-item');
   if (faqs.length) {
-    var f = '<h2>Frequently asked</h2><div class="rd-faq">';
+    var f = '<h2>' + T.faq + '</h2><div class="rd-faq">';
     faqs.forEach(function (item) {
       var q = item.querySelector('.faq-question'), a = item.querySelector('.faq-answer');
       if (q && a) f += '<details><summary>' + esc(q.textContent.trim()) + '</summary>' + a.innerHTML + '</details>';
@@ -217,16 +251,16 @@
     reader.style.setProperty('--rd-size', prefs.size + 'px');
     var idx = SIZES.indexOf(prefs.size);
     range.value = idx;
-    range.setAttribute('aria-valuetext', prefs.size + ' pixels');
-    $('.rd-size-out').textContent = prefs.size + ' px';
+    range.setAttribute('aria-valuetext', num(prefs.size) + T.px);
+    $('.rd-size-out').textContent = num(prefs.size) + ' px';
     $$('.rd-smaller').forEach(function (b) { b.disabled = idx <= 0; });
     $$('.rd-bigger').forEach(function (b) { b.disabled = idx >= SIZES.length - 1; });
     ['theme', 'leading', 'width', 'font'].forEach(function (k) {
       $$('input[name="rd-' + k + '"]').forEach(function (r) { r.checked = r.value === prefs[k]; });
     });
     var dark = t === 'dark';
-    $('.rd-theme-label').textContent = dark ? 'Light' : 'Dark';
-    $('.rd-theme-quick').setAttribute('aria-label', dark ? 'Switch to light colours' : 'Switch to dark colours');
+    $('.rd-theme-label').textContent = dark ? T.light : T.dark;
+    $('.rd-theme-quick').setAttribute('aria-label', dark ? T.toLight : T.toDark);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta && !reader.hidden) meta.setAttribute('content', getComputedStyle(reader).getPropertyValue('--rd-bg').trim() || '#2563eb');
   }
@@ -274,9 +308,9 @@
       var max = scroller.scrollHeight - scroller.clientHeight;
       var p = max > 0 ? Math.min(1, scroller.scrollTop / max) : 1;
       bar.style.transform = 'scaleX(' + p + ')';
-      $('.rd-pct').textContent = Math.round(p * 100) + '%';
+      $('.rd-pct').textContent = num(Math.round(p * 100)) + '%';
       var left = Math.ceil(minutes * (1 - p));
-      $('.rd-left').textContent = p >= 0.99 ? 'finished' : (left <= 1 ? '1 min left' : left + ' min left');
+      $('.rd-left').textContent = p >= 0.99 ? T.finished : T.minLeft(num(Math.max(1, left)));
       clearTimeout(saveTimer);
       saveTimer = setTimeout(function () { savePos(p); }, 400);
     });
@@ -401,13 +435,13 @@
   /* ── Ways in: a clear button under the title, and a floating one while reading the page ── */
   var heroBtn = el('button', { type: 'button', class: 'rd-entry', 'aria-haspopup': 'dialog' },
     '<span class="rd-entry-icon">' + icon('book', 24) + '</span>' +
-    '<span class="rd-entry-text"><strong>Open reading mode</strong><small>Bigger text · dark mode · no distractions</small></span>');
+    '<span class="rd-entry-text"><strong>' + T.open + '</strong><small>' + T.openD + '</small></span>');
   var meta = titleEl.nextElementSibling;
   if (meta && meta.parentNode) meta.parentNode.insertBefore(heroBtn, meta.nextSibling);
   else titleEl.parentNode.appendChild(heroBtn);
 
-  var floatBtn = el('button', { type: 'button', class: 'rd-float', 'aria-haspopup': 'dialog', 'aria-label': 'Open reading mode' },
-    icon('book', 20) + '<span>Reading mode</span>');
+  var floatBtn = el('button', { type: 'button', class: 'rd-float', 'aria-haspopup': 'dialog', 'aria-label': T.open },
+    icon('book', 20) + '<span>' + T.float + '</span>');
   document.body.appendChild(floatBtn);
 
   triggers = [heroBtn, floatBtn];
